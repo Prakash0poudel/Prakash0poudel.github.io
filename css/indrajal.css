@@ -1,0 +1,103 @@
+.indrajal-page { overflow-x: clip; }
+.airframe-viewer {
+  position: relative;
+  --viewer-ink: #f8f1e7;
+  --viewer-muted: #c4cfc5;
+  --viewer-accent: #ffc0a0;
+  --airframe-height: clamp(310px, 43vw, 480px);
+  --airframe-tour-distance: 0px;
+}
+.airframe-stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 310px;
+  height: var(--airframe-height);
+  background: radial-gradient(ellipse at 50% 50%, #344546, #1b2a2d 72%);
+  color: var(--viewer-ink);
+  border: 1px solid #475859;
+  border-radius: 12px;
+  isolation: isolate;
+}
+.airframe-stage [hidden] { display: none; }
+.airframe-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 14px 0;
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 1;
+}
+.airframe-controls button {
+  border: 1px solid #73817e;
+  background: #223336;
+  color: var(--viewer-ink);
+  border-radius: 6px;
+  font: 500 .76rem var(--font-mono);
+  padding: .48rem .67rem;
+  cursor: pointer;
+}
+.airframe-controls button[aria-pressed="true"] {
+  background: var(--viewer-accent);
+  border-color: var(--viewer-accent);
+  color: #251b16;
+}
+.airframe-controls button:focus-visible, .airframe-stage canvas:focus-visible {
+  outline: 2px solid var(--viewer-accent);
+  outline-offset: 3px;
+}
+.airframe-stage canvas, .airframe-static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.airframe-static { object-fit: contain; padding: 20px; background: #fcf9f2; }
+.has-3d .airframe-static { display: none; }
+[data-mode="tour"] .airframe-stage canvas { pointer-events: none; }
+[data-mode="orbit"] .airframe-stage canvas { cursor: grab; touch-action: none; }
+[data-mode="orbit"] .airframe-stage canvas:active { cursor: grabbing; }
+.airframe-readout {
+  z-index: 1;
+  margin: 0;
+  padding: 0 14px 14px;
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  display: none;
+  pointer-events: none;
+}
+.has-3d .airframe-readout { display: grid; gap: 3px; }
+.airframe-view-name { font: 500 .84rem var(--font-mono); }
+.airframe-help { font-size: .78rem; color: var(--viewer-muted); }
+.airframe-case { margin-top: 36px; scroll-margin-top: 24px; }
+.airframe-panel { margin: 0; }
+.airframe-tour-content { display: flow-root; }
+.airframe-caption { padding-top: .55rem; color: var(--text-secondary); font-size: .92rem; line-height: 1.6; }
+.airframe-caption a { text-decoration: underline; text-underline-offset: .2em; }
+.has-3d[data-mode="tour"] { --airframe-tour-distance: clamp(550px, 110vh, 1000px); }
+.has-3d[data-mode="tour"]::after {
+  content: "";
+  display: block;
+  height: var(--airframe-tour-distance);
+}
+.has-3d[data-mode="tour"] .airframe-tour-content { position: sticky; top: 26px; z-index: 1; background: var(--bg-void); }
+.airframe-mission-anchor {
+  position: absolute;
+  top: calc(var(--airframe-mission-offset, 0px) + var(--airframe-tour-distance));
+  scroll-margin-top: 24px;
+}
+.indrajal-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 24px; }
+.study-reader .indrajal-plots .report-figure { margin: 0; }
+.study-reader .indrajal-plots .report-figure img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.indrajal-reader details { border-top: 1px solid var(--border-soft); margin-top: 18px; }
+.indrajal-reader details summary { padding: 10px 0; cursor: pointer; color: var(--accent-soft); }
+@media (max-width: 860px), (max-height: 610px) {
+  .has-3d[data-mode="tour"] .airframe-tour-content { top: 8px; }
+  .has-3d[data-mode="tour"] .airframe-stage { height: clamp(180px, 41svh, 360px); min-height: 0; }
+}
+@media (max-width: 510px) {
+  .indrajal-plots { grid-template-columns: 1fr; }
+}

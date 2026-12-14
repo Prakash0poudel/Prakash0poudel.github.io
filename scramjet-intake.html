@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shock-on-lip intake at Mach 7 — Prakash Poudel</title>
+<meta content="A Mach 7 shock-on-lip coursework case study. The OpenFOAM contours show the incident shock, ramp boundary-layer separation, and downstream flow." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/research.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside><div class="site-content">
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#computational-aerodynamics">← Computational aerodynamics</a>
+<header>
+  <small>Hypersonics coursework · Viscous CFD</small>
+  <h1>Shock-on-lip intake at Mach 7</h1>
+  <p>I compared the oblique-shock picture for a compression ramp and cowl with a viscous OpenFOAM calculation. The incident shock reaches the cowl lip as intended. Downstream, where the reflected shock meets the ramp boundary layer, the contours and streamlines show a more complicated flow.</p>
+</header>
+
+<section class="study-gallery" aria-label="Shock-on-lip simulation figures" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/M.png"><img src="assets/Hypersonics/Scramjet_Intake/figures/M.png" width="1233" height="374" alt="Mach-number contour showing slower flow behind the compression shock"></a>
+  <figcaption>The Mach field shows the change in speed across the incident shock and the lower-speed flow inside the channel.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/shock-on-lip-concept.webp"><img src="assets/Hypersonics/Scramjet_Intake/figures/shock-on-lip-concept.webp" width="1100" height="500" alt="Conceptual ramp and cowl schematic showing the incident shock reaching the cowl lip and a reflected shock reaching the ramp shoulder" loading="lazy"></a>
+  <figcaption>Conceptual schematic of the intake. The incident shock meets the cowl lip, and the reflected shock continues toward the ramp shoulder.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/Rho.png"><img src="assets/Hypersonics/Scramjet_Intake/figures/Rho.png" width="1141" height="369" alt="Density-gradient magnitude highlighting the incident shock and its reflected branches" loading="lazy"></a>
+  <figcaption>The density-gradient field traces the incident shock from the ramp and highlights the outgoing branches near the shoulder.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/P.png"><img src="assets/Hypersonics/Scramjet_Intake/figures/P.png" width="1238" height="389" alt="Static-pressure contour showing compression at the cowl and pressure bands farther downstream" loading="lazy"></a>
+  <figcaption>Static pressure rises through compression. Alternating bands remain visible inside the downstream channel.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/streamlines.pdf"><img src="assets/Hypersonics/Scramjet_Intake/figures/streamlines.webp" width="1464" height="451" alt="Flow streamlines with a close view of the ramp shoulder" loading="lazy"></a>
+  <figcaption>The streamline inset shows recirculation at the ramp shoulder, where the reflected wave meets the wall layer.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/T.pdf"><img src="assets/Hypersonics/Scramjet_Intake/figures/temperature.webp" width="1599" height="499" alt="Gas temperature field with a close view of the downstream channel" loading="lazy"></a>
+  <figcaption>The temperature inset shows a narrow hot region near the wall downstream of the separation zone.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav class="study-contents" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#section-2">OpenFOAM case setup</a>
+  <a href="#section-1">Analytical model and shock-on-lip</a>
+  <a href="#section-3">The reflected shock and separation</a>
+  <a href="#temperature">Downstream pressure and temperature</a>
+</nav>
+
+<section id="section-2">
+  <h2>OpenFOAM case setup</h2>
+  <p>The coursework case used <code>rhoCentralFoam</code> for a two-dimensional, compressible, viscous calculation at Mach 7. The structured hexahedral mesh covered the approach flow, the compression ramp and cowl, and the channel downstream of the shoulder.</p>
+  <p>The inlet held the freestream conditions fixed. The outlet used a zero-gradient treatment for the modeled supersonic exit. The stationary ramp and cowl used no-slip velocity, so the flow could develop a boundary layer along each wall. The front and back faces used <code>empty</code> to keep the calculation two-dimensional. The report does not specify the wall thermal condition or document a mesh convergence study.</p>
+</section>
+
+<section id="section-1">
+  <h2>Analytical model and shock-on-lip</h2>
+  <p>We used the Python calculation to follow the flow through two successive oblique shocks. The ramp shock compresses and turns the incoming stream. The flow state behind it becomes the upstream state for the cowl shock, which compresses and redirects the flow again. Shock-on-lip is the alignment of the incident shock with the leading edge of the cowl.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/shock-on-lip-concept.webp"><img src="assets/Hypersonics/Scramjet_Intake/figures/shock-on-lip-concept.webp" width="1100" height="500" alt="Conceptual ramp and cowl schematic showing the incident shock reaching the cowl lip and a reflected shock reaching the ramp shoulder" loading="lazy"></a>
+  <figcaption>Conceptual schematic of the intake. The incident shock meets the cowl lip, and the reflected shock continues toward the ramp shoulder.</figcaption>
+</figure>
+  <p>Across each shock, static pressure rises and total pressure falls. The first change describes compression. The second describes the loss in pressure available after the flow is brought to rest. The analytical model gives a baseline for both effects. <a href="https://www.grc.nasa.gov/www/BGH/oblique.html">NASA Glenn’s oblique-shock overview</a></p>
+  <p>I compared the schematic with the density-gradient and Mach plots. The density-gradient field traces where the shocks actually sit in the calculated flow. The Mach contour shows how the flow changes across them.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/Rho.png"><img src="assets/Hypersonics/Scramjet_Intake/figures/Rho.png" width="1141" height="369" alt="Density-gradient magnitude highlighting the incident shock and its reflected branches" loading="lazy"></a>
+  <figcaption>The density-gradient field traces the incident shock from the ramp and highlights the outgoing branches near the shoulder.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/M.png"><img src="assets/Hypersonics/Scramjet_Intake/figures/M.png" width="1233" height="374" alt="Mach-number contour showing slower flow behind the compression shock" loading="lazy"></a>
+  <figcaption>The Mach field shows the change in speed across the incident shock and the lower-speed flow inside the channel.</figcaption>
+</figure>
+
+  <p>In the analytical baseline, the wave reflected from the cowl reaches the ramp shoulder, where the wall turns away from the flow and generates an expansion. The analytical model treats this as an interaction between waves in inviscid flow. In the CFD, the reflected wave meets an existing boundary layer.</p>
+</section>
+
+<section id="section-3">
+  <h2>The reflected shock and separation</h2>
+  <p>The reflected shock raises the pressure in the direction of flow along the ramp. The fluid closest to the no-slip wall carries less momentum than the outer flow. As it encounters the pressure rise, some of that near-wall fluid reverses direction. The streamline inset shows the resulting recirculation near the shoulder.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/streamlines.pdf"><img src="assets/Hypersonics/Scramjet_Intake/figures/streamlines.webp" width="1464" height="451" alt="Flow streamlines with a close view of the ramp shoulder" loading="lazy"></a>
+  <figcaption>The streamline inset shows recirculation at the ramp shoulder, where the reflected wave meets the wall layer.</figcaption>
+</figure>
+
+  <p>The separated flow changes the effective shape seen by the main stream. The report describes multiple compression and expansion waves continuing downstream of the shoulder. In the pressure plot, those waves appear as alternating bands through the channel.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/P.png"><img src="assets/Hypersonics/Scramjet_Intake/figures/P.png" width="1238" height="389" alt="Static-pressure contour showing compression at the cowl and pressure bands farther downstream" loading="lazy"></a>
+  <figcaption>Static pressure rises through compression. Alternating bands remain visible inside the downstream channel.</figcaption>
+</figure>
+
+</section>
+
+<section id="temperature">
+  <h2>Downstream pressure and temperature</h2>
+  <p>The temperature inset shows a thin hot region near the ramp wall downstream of the separation bubble. The report associates that region with reattachment. The colour scale represents gas temperature. Evaluating a surface heat load would require the wall thermal condition, a resolved near-wall temperature gradient, and a mesh-sensitivity check.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Scramjet_Intake/figures/T.pdf"><img src="assets/Hypersonics/Scramjet_Intake/figures/temperature.webp" width="1599" height="499" alt="Gas temperature field with a close view of the downstream channel" loading="lazy"></a>
+  <figcaption>The temperature inset shows a narrow hot region near the wall downstream of the separation zone.</figcaption>
+</figure>
+
+  <p>The case shows why shock-on-lip alignment and the downstream flow are separate checks. The initial shock reaches the lip in the simulation, while the viscous flow still separates near the shoulder. The figures describe the flow field for the single condition considered in the report.</p>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+  <a href="assets/Hypersonics/Scramjet_Intake/Report.pdf#page=6">Read the coursework results (PDF) ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="shock-shock-interactions.html">
+      <img class="related-work__image related-work__image--photo" src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/density-gradient-card.webp" alt="" loading="lazy">
+      <small>Hypersonics coursework · Inviscid CFD</small>
+      <h3>Shock–shock interactions at Mach 3</h3>
+    </a>
+    <a class="study-tile" href="cylinder-flow.html">
+      <img class="related-work__image" src="assets/Hypersonics/Cylinder_Flow/figures/mach-contour-card.webp" alt="" loading="lazy">
+      <small>Hypersonics coursework · Viscous CFD</small>
+      <h3>Flow around a cylinder at Mach 5</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer>
+</div>
+</body>
+</html>

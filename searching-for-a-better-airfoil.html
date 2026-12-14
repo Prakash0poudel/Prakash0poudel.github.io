@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Searching for a better airfoil — Prakash Poudel</title>
+<meta content="A low-Reynolds-number airfoil optimization case study using parent airfoil profiles, CST geometry, XFOIL and NSGA-II." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/projects.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside>
+<div class="site-content">
+
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#computational-aerodynamics">← Computational aerodynamics</a>
+<header>
+  <small>Airfoil optimization · LOCUS Research Symposium · 2026</small>
+  <h1>Searching for a better airfoil</h1>
+  <p>We used three parent airfoils to search for a section that could deliver a higher lift-to-drag ratio at cruise. Maximum lift also mattered, so we kept it as a separate objective. I implemented the genetic search in Python and automated the XFOIL evaluations. The search produced 15 designs with different combinations of cruise efficiency and peak lift.</p>
+  <p>I presented the work with Dipesh Paudel, Madhusudan Pun, Bhuwan Shrestha and Bishal Marasini at the LOCUS Research Symposium at IOE Pulchowk Campus.</p>
+</header>
+
+<section aria-label="Airfoil optimization figures" class="study-gallery" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-geometry-comparison.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-geometry-comparison.webp" width="3600" height="1500" alt="The selected airfoil cross-section overlaid with the three parents"></a>
+  <figcaption>The cruise-oriented section is shown in red. Its surface coordinates differ from those of each parent.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-parent-profiles.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-parent-profiles.webp" width="2972" height="1171" alt="Overlaid normalized profiles of the S1223, SD7062 and E387 parent airfoils" loading="lazy"></a>
+  <figcaption>S1223, SD7062 and E387 are the parent sections used to seed the search.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-search-workflow.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-search-workflow.webp" width="1910" height="1198" alt="Flowchart of CST fitting, initial population, thickness filtering, XFOIL evaluation and NSGA-II sorting" loading="lazy"></a>
+  <figcaption>The search loop checks thickness before running XFOIL, then ranks candidates on the two aerodynamic objectives.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-efficiency-curve.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-efficiency-curve.webp" width="2961" height="1760" alt="Lift-to-drag ratio versus angle of attack for the optimized airfoil and all three parents" loading="lazy"></a>
+  <figcaption>The efficiency curve marks L/D = 133.5 at 6°. Its callout compares the peak L/D values.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-run-comparison.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-run-comparison.webp" width="2700" height="1500" alt="Best lift-to-drag ratio by generation for two independent runs with a spread band" loading="lazy"></a>
+  <figcaption>The best L/D increased across both runs. The shaded band shows one standard deviation across the two runs.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-pareto-front.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-pareto-front.webp" width="3046" height="2061" alt="Pareto front plotting peak lift coefficient against lift-to-drag ratio at six degrees" loading="lazy"></a>
+  <figcaption>The upper-left end has more peak lift. The lower-right end has a higher L/D at the cruise angle.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-optimized-profiles.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-optimized-profiles.webp" width="3600" height="1500" alt="Overlay of the nondominated airfoil sections colored by lift-to-drag ratio" loading="lazy"></a>
+  <figcaption>The final airfoil profiles are coloured by L/D. The parent sections are shown as dashed grey curves.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav class="study-contents" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#section-1">Parent airfoils and the design point</a>
+  <a href="#section-2">CST geometry and the starting population</a>
+  <a href="#section-3">XFOIL evaluation and NSGA-II selection</a>
+  <a href="#section-4">Convergence and final results</a>
+  <a href="#section-5">What the results cover</a>
+</nav>
+
+<section id="section-1">
+  <h2>Parent airfoils and the design point</h2>
+  <p>At a Reynolds number of 400,000, small differences in airfoil shape can affect transition and drag. We started with S1223, SD7062 and E387 to give the search a range of camber and thickness distributions. The parent profiles also served as baselines for the final XFOIL comparison.</p>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-parent-profiles.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-parent-profiles.webp" width="2972" height="1171" alt="Overlaid normalized profiles of the S1223, SD7062 and E387 parent airfoils" loading="lazy"></a>
+  <figcaption>S1223, SD7062 and E387 are the parent sections used to seed the search.</figcaption>
+</figure>
+
+  <p>We scored each candidate at the same Reynolds number. The cruise objective was <var>L/D</var> at 6° angle of attack. The other objective was the highest section lift coefficient <var>C</var><sub>l</sub> reached in the 0°–10° sweep. We treated that second value as the peak within the sweep. Locating a stall angle would require checking the polar beyond its rising portion.</p>
+</section>
+
+<section id="section-2">
+  <h2>CST geometry and the starting population</h2>
+  <p>The inputs were the parents’ normalized surface coordinates. We fitted Class-Shape Transformation (CST) coefficients to each upper and lower surface. In CST, a class function establishes the general leading- and trailing-edge behaviour. A shape function, built from weighted Bernstein polynomials, controls the curve between the edges. Using separate coefficients for the two surfaces lets their spacing and mean line change as the optimizer alters thickness and camber.</p>
+  <p>We blended the fitted parents and perturbed the resulting coefficients to seed the population. Each candidate could then be converted back to surface coordinates for the thickness check. We required a maximum section thickness of at least 9% of the chord before spending an XFOIL evaluation on the candidate.</p>
+</section>
+
+<section id="section-3">
+  <h2>XFOIL evaluation and NSGA-II selection</h2>
+  <ol class="thesis-steps">
+    <li><strong>Evaluate the shape.</strong> We passed eligible sections to XFOIL at <var>Re</var> = 400,000 and generated a polar through the angle range used by the search.</li>
+    <li><strong>Extract two scores.</strong> At 6°, we divided the section lift coefficient by the drag coefficient. We then took the largest lift coefficient recorded from 0° to 10° as the second score.</li>
+    <li><strong>Rank by dominance.</strong> A candidate dominates another when it does at least as well on both objectives and strictly better on one. NSGA-II ranks candidates in fronts and uses crowding distance within a front to preserve a spread of trade-offs.</li>
+    <li><strong>Generate and reevaluate.</strong> The Python search used DEAP. NSGA-II combines selection with variation of the candidate coefficients, so new profiles go through the same geometry check and XFOIL evaluation before selection for the next generation.</li>
+  </ol>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-search-workflow.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-search-workflow.webp" width="1910" height="1198" alt="Flowchart of CST fitting, initial population, thickness filtering, XFOIL evaluation and NSGA-II sorting" loading="lazy"></a>
+  <figcaption>The search loop checks thickness before running XFOIL, then ranks candidates on the two aerodynamic objectives.</figcaption>
+</figure>
+
+</section>
+
+<section id="section-4">
+  <h2>Convergence and final results</h2>
+  <h3>Two independent runs</h3>
+  <p>The convergence chart tracks the best L/D in each generation through generation 25. The mean of the two best-per-generation traces rose from about 117 to about 136, and the runs converged toward similar values near the end. With two runs, the spread is a check on repeatability for those runs.</p>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-run-comparison.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-run-comparison.webp" width="2700" height="1500" alt="Best lift-to-drag ratio by generation for two independent runs with a spread band" loading="lazy"></a>
+  <figcaption>The best L/D increased across both runs. The shaded band shows one standard deviation across the two runs.</figcaption>
+</figure>
+
+  <h3>Cruise efficiency and section shape</h3>
+  <p>The selected section redistributes the curvature of both surfaces. The geometry overlay labels its cruise score as <var>L/D</var> = 135.10 and its peak lift coefficient as 1.710. The efficiency curve separately labels the 6° point as <var>L/D</var> = 133.5. The archived figures give different values at the design point, so each label is kept with its source.</p>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-geometry-comparison.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-geometry-comparison.webp" width="3600" height="1500" alt="The selected airfoil cross-section overlaid with the three parents" loading="lazy"></a>
+  <figcaption>The cruise-oriented section is shown in red. Its surface coordinates differ from those of each parent.</figcaption>
+</figure>
+
+  <p>The poster reports a 33.8% improvement in <em>peak</em> L/D over E387, which has the highest peak of the parent curves. That comparison is across the plotted curves. At 6°, SD7062 is the highest parent curve in the figure. The optimized curve drops steeply beyond its peak and falls below the S1223 and SD7062 curves at roughly 8.5°.</p>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-efficiency-curve.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-efficiency-curve.webp" width="2961" height="1760" alt="Lift-to-drag ratio versus angle of attack for the optimized airfoil and all three parents" loading="lazy"></a>
+  <figcaption>The efficiency curve marks L/D = 133.5 at 6°. Its callout compares the peak L/D values.</figcaption>
+</figure>
+
+  <h3>Trade-off between cruise and peak lift</h3>
+  <p>The final Pareto set contained 15 nondominated designs. At the cruise end of the plotted front, <var>L/D</var> is about 135 and the peak <var>C</var><sub>l</sub> is about 1.71. At the high-lift end, peak <var>C</var><sub>l</sub> is about 2.46 and the cruise <var>L/D</var> is about 116. The intermediate designs offer different balances between those endpoints.</p>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-pareto-front.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-pareto-front.webp" width="3046" height="2061" alt="Pareto front plotting peak lift coefficient against lift-to-drag ratio at six degrees" loading="lazy"></a>
+  <figcaption>The upper-left end has more peak lift. The lower-right end has a higher L/D at the cruise angle.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-optimized-profiles.webp"><img src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/p01-optimized-profiles.webp" width="3600" height="1500" alt="Overlay of the nondominated airfoil sections colored by lift-to-drag ratio" loading="lazy"></a>
+  <figcaption>The final airfoil profiles are coloured by L/D. The parent sections are shown as dashed grey curves.</figcaption>
+</figure>
+
+</section>
+
+<section id="section-5">
+  <h2>What the results cover</h2>
+  <p>These are two-dimensional XFOIL results for a single Reynolds number. Wing-level efficiency would also depend on induced drag and spanwise loading. The poster proposes a lifting-line study for the wing and an OpenFOAM comparison for the sections.</p>
+  <p>The poster and its figures document the workflow and results. The original Python scripts, parent coordinate files, and run settings would be needed to reproduce the search. The archived material leaves the CST order, population size, variation settings, and XFOIL transition and convergence settings unspecified.</p>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+  <a href="assets/Airfoil_Optimization_Using_Genetic_Algorithm/Airfoil_Optimization.pdf">Read the LOCUS poster ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="oscillating-airfoil.html">
+      <img class="related-work__image related-work__image--photo" src="assets/Oscillating_Airfoil/Airfoil_U-card.webp" alt="" loading="lazy">
+      <small>Unsteady aerodynamics · Simulation and visualization</small>
+      <h3>An Oscillating Airfoil</h3>
+    </a>
+    <a class="study-tile" href="from-cad-to-flying-form.html">
+      <img class="related-work__image" src="assets/Design_and_Fabrication_of_small_aircraft_model/biplane-assembly-card.webp" alt="" loading="lazy">
+      <small>Group project · Fabrication</small>
+      <h3>From CAD to actual model</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer></div>
+</body>
+</html>

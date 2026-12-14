@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>An Oscillating Airfoil — Prakash Poudel</title>
+<meta content="The OpenFOAM setup for a pitching airfoil, with the cyclic AMI, saved mesh motion, boundary conditions, and pressure and velocity videos." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/research.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside><div class="site-content">
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#computational-aerodynamics">← Computational aerodynamics</a>
+<header>
+  <small>Unsteady aerodynamics · OpenFOAM</small>
+  <h1>An Oscillating Airfoil</h1>
+  <p>I set up a sliding mesh for an airfoil pitching ±10° about mid-chord. The inner mesh moved with the airfoil while the outer mesh stayed fixed. I used the mesh, velocity, and pressure animations to inspect how the setup behaved through the cycle.</p>
+</header>
+
+<section aria-label="Oscillating airfoil simulation gallery" class="study-gallery" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/Oscillating_Airfoil/Mesh_oscillating_motion-preview.webp"><img src="assets/Oscillating_Airfoil/Mesh_oscillating_motion-preview.webp" width="956" height="776" alt="The circular mesh region follows the airfoil as it pitches inside a stationary outer grid"></a>
+  <figcaption>The airfoil and the inner mesh rotate together at the circular interface. The outer grid stays fixed.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Oscillating_Airfoil/Airfoil_U-preview.webp"><img src="assets/Oscillating_Airfoil/Airfoil_U-preview.webp" width="1004" height="578" alt="Velocity magnitude around the pitching airfoil and along its wake" loading="lazy"></a>
+  <figcaption>The velocity-magnitude animation shows variations around the airfoil and downstream in its wake.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Oscillating_Airfoil/Airfoil_p-preview.webp"><img src="assets/Oscillating_Airfoil/Airfoil_p-preview.webp" width="1002" height="578" alt="Kinematic pressure field around the pitching airfoil" loading="lazy"></a>
+  <figcaption>The pressure animation shows the changing high- and low-pressure regions near the airfoil.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav class="study-contents" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#section-1">Prescribed pitching motion</a>
+  <a href="#mesh-ami">Domain, mesh, and AMI</a>
+  <a href="#section-2">OpenFOAM setup</a>
+  <a href="#section-3">Pressure and velocity through the cycle</a>
+  <a href="#reproducibility">What the archive can reproduce</a>
+</nav>
+
+<section id="section-1">
+  <h2>Prescribed pitching motion</h2>
+  <p>The airfoil’s orientation changes relative to the approaching flow. That changes the surface loading and the flow entering the wake. This case prescribes the pitch angle as a function of time. In the Savonius case, the aerodynamic torque determines the motion. Here, the airfoil follows the same pitch cycle regardless of the calculated load.</p>
+  <p>The motion dictionary uses <code>dynamicMotionSolverFvMesh</code> with the <code>solidBody</code> solver and <code>oscillatingRotatingMotion</code>. The solver moves only the cell zone named <code>AMI</code>. The pivot is at (0.5, 0, 0.15) m, halfway along the 1 m chord and halfway through the mesh thickness. The amplitude vector is (0, 0, 10)°, so the pitch is about the spanwise <var>z</var> axis. The imposed angle is <var>θ</var>(<var>t</var>) = 10° sin(6.28318<var>t</var>), or approximately one cycle per second.</p>
+  <p>The saved point coordinates give an independent check on the motion. At the first positive and negative pitch extremes, 5,226 points rotate about the pivot within coordinate precision. The other 10,230 points retain their initial positions. At each half-period crossing, the saved points return to the initial orientation.</p>
+<div class="thesis-table-scroll" role="region" aria-label="Pitch recovered from saved mesh coordinates" tabindex="0">
+<table class="thesis-table"><caption>Pitch recovered from saved mesh coordinates</caption>
+<thead><tr><th scope="col">Simulation time</th><th scope="col">Pitch about the z axis</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.25 s</th><td>+10.00°</td></tr>
+<tr><th scope="row">0.50 s</th><td>0.00°</td></tr>
+<tr><th scope="row">0.75 s</th><td>−10.00°</td></tr>
+<tr><th scope="row">1.00 s</th><td>0.00°</td></tr>
+</tbody></table>
+</div>
+<figure class="study-video">
+  <video controls playsinline preload="none" aria-label="The circular mesh region follows the airfoil as it pitches inside a stationary outer grid" poster="assets/Oscillating_Airfoil/Mesh_oscillating_motion-preview.webp">
+    <source src="assets/Oscillating_Airfoil/Mesh_oscillating_motion.mp4" type="video/mp4">
+    <a href="assets/Oscillating_Airfoil/Mesh_oscillating_motion.mp4">Open the video</a>
+  </video>
+  <figcaption>The airfoil and the inner mesh rotate together at the circular interface. The outer grid stays fixed.</figcaption>
+</figure>
+
+</section>
+
+<section id="mesh-ami">
+  <h2>Domain, mesh, and Arbitrary Mesh Interface</h2>
+  <p>The shape comes from the coordinates in <code>airfoil.dat</code>, which run from <var>x/c</var> = 0 to 1 and are labelled <code>Optimized_Result</code>. The archived <code>blockMeshDict</code> builds a structured C-grid from four hexahedral blocks. Splines follow the upper and lower surfaces. Arcs wrap the upstream boundary and the grid extends to <var>x</var> = 11 m downstream. The saved grid spans <var>x</var> = −4 to 11 m and <var>y</var> = −5 to 5 m. It has one cell through the 0.30 m spanwise thickness, with an <code>empty</code> boundary for two-dimensional flow.</p>
+  <ol class="thesis-steps">
+    <li><strong>Build the background grid.</strong> The upstream blocks have 41 × 37 × 1 cells each. The downstream blocks have 61 × 37 × 1. The two blocks above and below the wake join through <code>mergePatchPairs</code>.</li>
+    <li><strong>Define the rotating region.</strong> The <code>snappyHexMeshDict</code> defines a 1.2 m radius cylinder centred on the pitch axis. It uses a baffle at the interface, with <code>AMI</code> as the cell zone and <code>AMI_faceZone</code> as the face zone. The saved surface refinement is level 0 and layer addition is off.</li>
+    <li><strong>Couple the two sides.</strong> <code>createPatchDict</code> pairs <code>AMI1</code> and <code>AMI2</code> as <code>cyclicAMI</code>. Both have 168 faces in the saved mesh. The face-area-weighted scheme transfers field values using the overlapping face areas as the inner grid rotates and new faces pass each other.</li>
+  </ol>
+  <p>The stored mesh has 7,548 cells, 15,456 points, and 30,540 faces. The moving zone contains 2,488 cells. The other 5,060 cells lie outside it. The folder also contains a <code>topoSetDict</code> for selecting outer points and an <code>extrudeMeshDict</code> for extruding from <code>back</code>. The saved motion selects the <code>AMI</code> cell zone, and the archived mesh has just two spanwise point planes at 0 and 0.30 m.</p>
+</section>
+
+<section id="section-2">
+  <h2>OpenFOAM setup</h2>
+  <h3>Flow model and reference conditions</h3>
+  <p>The run controls select <code>foamRun</code> with the <code>incompressibleFluid</code> module. <code>transportProperties</code> lists a Newtonian fluid with kinematic viscosity of 1 × 10<sup>−5</sup> m²/s. The initial and freestream velocity is (25.75, 3.62, 0) m/s, about 26.0 m/s at 8.0° to the positive <var>x</var> direction. The corresponding chord Reynolds number is about 2.60 × 10<sup>6</sup>. At 1 Hz, the reduced frequency <var>k</var> = π<var>fc</var>/<var>U</var><sub>∞</sub> is about 0.121.</p>
+  <p>The archived turbulence dictionary selects the Spalart–Allmaras RAS model. Its transport variable <code>nuTilda</code> and the stored turbulent viscosity <code>nut</code> both start at 0.14 m²/s in the supplied fields. Those are the literal file values. They are much larger than the molecular viscosity, so the scale of the turbulence initialization matters when interpreting the result.</p>
+<div class="thesis-table-scroll" role="region" aria-label="Boundary entries in the archived initial fields" tabindex="0">
+<table class="thesis-table"><caption>Boundary entries in the archived initial fields</caption>
+<thead><tr><th scope="col">Patch in the field files</th><th scope="col">Velocity <var>U</var></th><th scope="col">Kinematic pressure <var>p</var></th><th scope="col">Turbulence fields</th></tr></thead>
+<tbody>
+<tr><th scope="row">Inlet and outlet</th><td><code>freestream</code></td><td><code>freestreamPressure</code></td><td><code>freestream</code> for <code>nuTilda</code> and <code>nut</code></td></tr>
+<tr><th scope="row">Airfoil <code>walls</code></th><td><code>noSlip</code></td><td><code>zeroGradient</code></td><td>Zero <code>nuTilda</code> and <code>nutUSpaldingWallFunction</code> for <code>nut</code></td></tr>
+<tr><th scope="row"><code>frontAndBack</code></th><td><code>empty</code></td><td><code>empty</code></td><td><code>empty</code></td></tr>
+</tbody></table>
+</div>
+
+  <h3>Run controls, discretization, and linear solvers</h3>
+  <p><code>controlDict</code> covers 0 to 2 s, starting at 0.01 s per step, with adaptive stepping enabled and a maximum Courant number of 0.5. Its requested write interval is 0.05 s. The folder contains 40 saved motion snapshots from 0.05 to 2 s. In <code>fvSchemes</code>, the time derivative scheme is <code>steadyState</code>. The run controls and mesh snapshots therefore describe a moving geometry, but the archived field scheme does not establish a time-accurate flow solution.</p>
+<div class="thesis-table-scroll" role="region" aria-label="Numerical settings in the saved dictionaries" tabindex="0">
+<table class="thesis-table"><caption>Numerical settings in the saved dictionaries</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">Archived value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gradients and diffusion</th><td>Gauss linear gradients, Gauss linear corrected Laplacians, corrected surface-normal gradients</td></tr>
+<tr><th scope="row">Momentum and <code>nuTilda</code> convection</th><td>Bounded Gauss linear upwind, with gradients of the transported fields</td></tr>
+<tr><th scope="row">Pressure solver</th><td>GAMG with Gauss–Seidel, tolerance 10<sup>−6</sup>, relative tolerance 0.1</td></tr>
+<tr><th scope="row">Velocity and <code>nuTilda</code> solvers</th><td><code>smoothSolver</code> with two Gauss–Seidel sweeps, tolerance 10<sup>−8</sup>, relative tolerance 0.1</td></tr>
+<tr><th scope="row">Pressure–velocity settings</th><td>The saved <code>SIMPLE</code> block specifies zero non-orthogonal correctors and residual thresholds of 10<sup>−5</sup></td></tr>
+<tr><th scope="row">Relaxation</th><td>0.3 for pressure, 0.7 for velocity and <code>nuTilda</code></td></tr>
+</tbody></table>
+</div>
+
+</section>
+
+<section id="section-3">
+  <h2>Pressure and velocity through the cycle</h2>
+  <h3>Velocity magnitude</h3>
+  <p>The velocity clip shows a narrow wake trailing the airfoil. At some pitch positions it stays almost straight. At others the faster and slower bands bend downstream and extend well beyond the leading-edge flow. The colour field shows speed magnitude, so any claim about flow reversal would require velocity vectors or streamlines.</p>
+<figure class="study-video">
+  <video controls playsinline preload="none" aria-label="Velocity magnitude around the pitching airfoil and along its wake" poster="assets/Oscillating_Airfoil/Airfoil_U-preview.webp">
+    <source src="assets/Oscillating_Airfoil/Airfoil_U.mp4" type="video/mp4">
+    <a href="assets/Oscillating_Airfoil/Airfoil_U.mp4">Open the video</a>
+  </video>
+  <figcaption>The velocity-magnitude animation shows variations around the airfoil and downstream in its wake.</figcaption>
+</figure>
+
+  <h3>Kinematic pressure</h3>
+  <p>The pressure clip shows that the strongest pressure differences sit close to the airfoil. The blue low-pressure patch changes position and size as the airfoil pitches, while the downstream pressure variation is weaker in the displayed field. The <code>p</code> file stores kinematic pressure, in m²/s². The clip supports a qualitative view of how the loading pattern changes. Lift, drag, pitching moment, and their phase relative to the motion require force histories.</p>
+<figure class="study-video">
+  <video controls playsinline preload="none" aria-label="Kinematic pressure field around the pitching airfoil" poster="assets/Oscillating_Airfoil/Airfoil_p-preview.webp">
+    <source src="assets/Oscillating_Airfoil/Airfoil_p.mp4" type="video/mp4">
+    <a href="assets/Oscillating_Airfoil/Airfoil_p.mp4">Open the video</a>
+  </video>
+  <figcaption>The pressure animation shows the changing high- and low-pressure regions near the airfoil.</figcaption>
+</figure>
+
+</section>
+
+<section id="reproducibility">
+  <h2>What the archive can reproduce</h2>
+  <p>The saved mesh points establish the pitching law and the fixed outer region. The time folders contain the moved points and <code>meshPhi</code> but no time-resolved <code>U</code> or <code>p</code> fields, so the videos are the available record of the changing flow. The archive also contains headers from different OpenFOAM versions, including Foundation 12 and OpenCFD v2412. They identify the file formats and their origins, but they do not establish which executable produced the clips.</p>
+  <p>The stored mesh names its empty patch <code>back</code>, while the initial fields name it <code>frontAndBack</code> and leave out the two AMI entries. The saved <code>noSlip</code> wall sets a zero boundary velocity, even though the simulated geometry is moving. The field patch names, moving-wall treatment, and temporal scheme need to be verified against the run used for the videos before using the archive for loads or phase measurements.</p>
+</section>
+
+<section class="study-reports">
+  <h2>OpenFOAM case files</h2>
+  <ul>
+    <li>Geometry and mesh. <a href="assets/Oscillating_Airfoil/airfoil.dat">Airfoil coordinates</a> · <a href="assets/Oscillating_Airfoil/system/blockMeshDict"><code>blockMeshDict</code></a> · <a href="assets/Oscillating_Airfoil/system/snappyHexMeshDict"><code>snappyHexMeshDict</code></a> · <a href="assets/Oscillating_Airfoil/system/createPatchDict"><code>createPatchDict</code></a> · <a href="assets/Oscillating_Airfoil/constant/polyMesh/boundary">Stored boundary patches</a></li>
+    <li>Motion and material properties. <a href="assets/Oscillating_Airfoil/constant/dynamicMeshDict"><code>dynamicMeshDict</code></a> · <a href="assets/Oscillating_Airfoil/constant/transportProperties"><code>transportProperties</code></a> · <a href="assets/Oscillating_Airfoil/constant/turbulenceProperties"><code>turbulenceProperties</code></a></li>
+    <li>Initial fields and solver controls. <a href="assets/Oscillating_Airfoil/0/U"><code>0/U</code></a> · <a href="assets/Oscillating_Airfoil/0/p"><code>0/p</code></a> · <a href="assets/Oscillating_Airfoil/0/nuTilda"><code>0/nuTilda</code></a> · <a href="assets/Oscillating_Airfoil/0/nut"><code>0/nut</code></a> · <a href="assets/Oscillating_Airfoil/system/controlDict"><code>controlDict</code></a> · <a href="assets/Oscillating_Airfoil/system/fvSchemes"><code>fvSchemes</code></a> · <a href="assets/Oscillating_Airfoil/system/fvSolution"><code>fvSolution</code></a></li>
+  </ul>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="fluid-driven-6dof-simulation-of-a-savonius-vawt.html">
+      <img class="related-work__image related-work__image--photo" src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-1.png" alt="" loading="lazy">
+      <small>FOSSEE — IIT Bombay · Mar – Jun 2026</small>
+      <h3>Fluid-Driven 6DoF Simulation of a Savonius VAWT</h3>
+    </a>
+    <a class="study-tile" href="searching-for-a-better-airfoil.html">
+      <img class="related-work__image" src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/parent-profiles-card.webp" alt="" loading="lazy">
+      <small>Group project · Aerodynamics</small>
+      <h3>Searching for a better airfoil</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer>
+</div>
+</body>
+</html>

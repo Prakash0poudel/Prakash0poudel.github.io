@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>From waypoint to delivery — Prakash Poudel</title>
+<meta content="A quadcopter payload delivery lab using Pixhawk 4, PX4, and QGroundControl, with field photographs and flight telemetry." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/projects.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside>
+<div class="site-content">
+
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#flight-and-autonomy">← Flight and autonomy</a>
+<header>
+  <small>Flight systems lab · IOE Pulchowk Campus · 2024</small>
+  <h1>From waypoint to delivery</h1>
+  <p>Our quadcopter took off under radio control. Once it was stable, we switched to the waypoint mission, which took the aircraft through the release point and into Return to Launch. I planned the waypoint mission in QGroundControl and helped integrate the servo release with the Pixhawk 4.</p>
+  <p>I worked with Bishal Marasini, Chanakya Aryal, Sandip Bhattarai, Vimochan Kulung Rai and Yashaswi Shrestha under the supervision of Asst. Prof. Biman Rimal.</p>
+</header>
+
+<section aria-label="Autonomous delivery project gallery" class="study-gallery" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/Autonomous_Payload_Delivery/Snapchat-260995997.jpg"><img src="assets/Autonomous_Payload_Delivery/field-test-card.webp" width="1200" height="800" alt="Quadcopter beside a laptop and radio transmitter in a field"></a>
+  <figcaption>The quadcopter, ground-station laptop, and radio at the test site.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/bench-calibration.jpg"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/bench-calibration.jpg" width="414" height="736" alt="Quadcopter with exposed wiring and GPS mast on a lab bench" loading="lazy"></a>
+  <figcaption>The aircraft on the bench during calibration and setup.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Autonomous_Payload_Delivery/Snapchat-995925144.jpg"><img src="assets/Autonomous_Payload_Delivery/Snapchat-995925144.jpg" width="1080" height="1920" alt="Top view of the quadcopter showing its four arms and colored propellers" loading="lazy"></a>
+  <figcaption>The X-frame layout before the field flight.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p09-lab-assembly.webp"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p09-lab-assembly.webp" width="1517" height="1140" alt="Underside of the aircraft showing the release assembly between the landing legs" loading="lazy"></a>
+  <figcaption>The release assembly mounts under the frame, between the landing legs.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Autonomous_Payload_Delivery/Snapchat-232477983.jpg"><img class="flight-photo-crop" src="assets/Autonomous_Payload_Delivery/Snapchat-232477983.jpg" width="1080" height="1920" alt="The test quadcopter flying over the field" loading="lazy"></a>
+  <figcaption>The aircraft airborne during the field session.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-flight-route.webp"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-flight-route.webp" width="805" height="487" alt="Flight-log plot of the estimated path, projected GPS track, and position setpoints" loading="lazy"></a>
+  <figcaption>The estimated path and projected GPS track are overlaid with the planned setpoints.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav aria-label="On this page" class="study-contents">
+  <strong>On this page</strong>
+  <a href="#section-1">Planning the route and release</a>
+  <a href="#section-2">Aircraft setup and ground checks</a>
+  <a href="#section-3">The recorded field flight</a>
+  <a href="#section-4">Reading the flight log</a>
+  <a href="#section-5">What the flight established</a>
+</nav>
+
+<section id="section-1">
+  <h2>Planning the route and release</h2>
+  <p>The aircraft had to reach a waypoint, release the payload, and continue the route. We set up the sequence in QGroundControl and uploaded it to PX4. The plan combined GPS waypoints with a separate MAVLink servo command at the release point. That gave us two things to check independently on the ground and in flight: whether the aircraft followed the route and whether the mechanism released when commanded.</p>
+  <p>The MG90S servo moved a release mechanism mounted beneath the frame. We checked its travel on the bench and tested the release with the payload attached before flying.</p>
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p09-lab-assembly.webp"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p09-lab-assembly.webp" width="1517" height="1140" alt="Underside of the aircraft showing the release assembly between the landing legs" loading="lazy"></a>
+  <figcaption>The release assembly mounts under the frame, between the landing legs.</figcaption>
+</figure>
+
+</section>
+
+<section id="section-2">
+  <h2>Aircraft setup and ground checks</h2>
+  <p>We configured the Pixhawk 4 for an X-frame quadcopter using the generic S500 airframe in PX4. The hardware used four 920 KV brushless motors, four 30 A electronic speed controllers, a 4,500 mAh LiPo battery, and an external M8N GPS receiver. The Futaba T6K radio gave the pilot manual control and access to the flight modes used during the run.</p>
+  <p>With the aircraft connected to QGroundControl, we calibrated the compass, gyroscope, and accelerometer, and set the level reference. We checked the radio inputs and mode switches and configured the battery warnings and failsafes before the field session. During flight, the Pixhawk recorded telemetry to its SD card for review afterward.</p>
+  <div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/bench-calibration.jpg"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/bench-calibration.jpg" width="414" height="736" alt="Quadcopter with exposed wiring and GPS mast on a lab bench" loading="lazy"></a>
+  <figcaption>The aircraft on the bench during calibration and setup.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/Snapchat-995925144.jpg"><img src="assets/Autonomous_Payload_Delivery/Snapchat-995925144.jpg" width="1080" height="1920" alt="Top view of the quadcopter showing its four arms and colored propellers" loading="lazy"></a>
+  <figcaption>The X-frame layout before the field flight.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<section id="section-3">
+  <h2>The recorded field flight</h2>
+  <ol class="thesis-steps">
+    <li><strong>Takeoff and handover.</strong> The pilot took off manually, stabilized the aircraft, and then switched to Mission mode. PX4 took over the route, altitude, and speed commands.</li>
+    <li><strong>Release.</strong> At the fourth waypoint, the quadcopter came down to about 5 m above the ground. The servo released the payload, and the aircraft paused for about five seconds before climbing back to its previous altitude.</li>
+    <li><strong>Return.</strong> The mission continued to the fifth waypoint and then entered Return to Launch.</li>
+  </ol>
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/Snapchat-232477983.jpg"><img class="flight-photo-crop" src="assets/Autonomous_Payload_Delivery/Snapchat-232477983.jpg" width="1080" height="1920" alt="The test quadcopter flying over the field" loading="lazy"></a>
+  <figcaption>The aircraft airborne during the field session.</figcaption>
+</figure>
+
+</section>
+
+<section id="section-4">
+  <h2>Reading the flight log</h2>
+  <p>The horizontal route plot overlays the estimated aircraft position and projected GPS track on the planned setpoints. They follow the same overall circuit, with small offsets visible along the route. The report mentions wind as one possible contributor and gives no wind measurements for the run.</p>
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-flight-route.webp"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-flight-route.webp" width="805" height="487" alt="Flight-log plot of the estimated path, projected GPS track, and position setpoints" loading="lazy"></a>
+  <figcaption>The estimated path and projected GPS track are overlaid with the planned setpoints.</figcaption>
+</figure>
+
+  <p>The actuator plot labels the transition from Stabilized to Mission mode. Its traces show how the controller adjusted roll, pitch, yaw, and thrust as the aircraft flew the route. The velocity plot compares the estimated motion with the setpoints along all three axes. It shows speed changes and intervals of low horizontal velocity during the mission.</p>
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-actuator-history.webp"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-actuator-history.webp" width="914" height="494" alt="Flight-log traces for roll, pitch, yaw, and thrust commands" loading="lazy"></a>
+  <figcaption>The actuator log shows roll, pitch, yaw, and thrust commands during the flight.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-velocity-history.webp"><img src="assets/Autonomous_Payload_Delivery/figures/autonomous-payload-delivery/p08-velocity-history.webp" width="1092" height="480" alt="Flight-log plot of estimated velocity and velocity setpoints on three axes" loading="lazy"></a>
+  <figcaption>The velocity plot compares estimated X, Y, and Z components with their setpoints.</figcaption>
+</figure>
+
+</section>
+
+<section id="section-5">
+  <h2>What the flight established</h2>
+  <p>The field run documented a manual-to-mission handover, waypoint tracking, and a commanded payload release. We evaluated the aircraft’s path from the flight log. Measuring delivery accuracy would require the payload’s landing position relative to the intended target, which the report does not record.</p>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+  <a href="assets/Autonomous_Payload_Delivery/Autonomous_Payload_Delivery.pdf">Read the autonomous delivery lab report ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="navigation-without-gps.html">
+      <img class="related-work__image" src="assets/Thesis/navigation-drone-card.webp" alt="" loading="lazy">
+      <small>Flight research</small>
+      <h3>Navigation without GPS</h3>
+    </a>
+    <a class="study-tile" href="medical-delivery-tailsitter.html">
+      <img class="related-work__image related-work__image--photo" src="assets/Medical_Delivery_Tailsitter/airbound-trt-reference.webp" alt="" loading="lazy">
+      <small>Ongoing concept · Airbound TRT reference</small>
+      <h3>Medical-delivery tailsitter</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer></div>
+</body>
+</html>

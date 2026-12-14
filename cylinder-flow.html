@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flow around a cylinder at Mach 5 — Prakash Poudel</title>
+<meta content="Mach 5 viscous flow around a cylinder in OpenFOAM, with the sonicFoam setup, bow-shock and wake plots, and a surface pressure comparison." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/research.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside><div class="site-content">
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#computational-aerodynamics">← Computational aerodynamics</a>
+<header>
+  <small>Hypersonics coursework · Viscous CFD</small>
+  <h1>Flow around a cylinder at Mach 5</h1>
+  <p>I used a two-dimensional OpenFOAM calculation to examine the detached bow shock and wake of a circular cylinder at Mach 5. I then compared the computed surface pressure with Newtonian, modified Newtonian, and shock-expansion estimates along the windward arc.</p>
+</header>
+
+<section aria-label="Mach 5 cylinder figures" class="study-gallery" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/M.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/M.png" width="1277" height="613" alt="Mach number contour with a curved bow shock and low-Mach pocket near the cylinder nose"></a>
+  <figcaption>The Mach field shows the detached bow shock and the slow-flow pocket near the cylinder nose.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Mesh.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Mesh.png" width="887" height="407" alt="Structured upper-half mesh wrapping around the cylinder and extending downstream" loading="lazy"></a>
+  <figcaption>The grid wraps around the nose and is concentrated near the cylinder surface and wake.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Pressure.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Pressure.png" width="1314" height="617" alt="Static pressure contour highlighting the compressed region near the cylinder nose" loading="lazy"></a>
+  <figcaption>Static pressure rises across the bow shock. The highest values are concentrated near the windward stagnation region.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/T.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/T.png" width="1277" height="609" alt="Static temperature contour with high temperature behind the bow shock" loading="lazy"></a>
+  <figcaption>The gas heats up across the shock, particularly near the stagnation region.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/U.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/U.png" width="1312" height="622" alt="Velocity magnitude with slow flow around the cylinder nose and downstream wake" loading="lazy"></a>
+  <figcaption>The velocity field shows a low-speed region behind the shock and a wake extending downstream.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/streamline.pdf"><img src="assets/Hypersonics/Cylinder_Flow/figures/streamline.webp" width="1336" height="439" alt="Streamlines around the upper half of the cylinder with a magnified leeward region" loading="lazy"></a>
+  <figcaption>The inset enlarges the leeward streamlines and shows the recirculation reported behind the cylinder.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder.png" width="2580" height="1655" alt="Mach 5 analytical plot comparing Newtonian, modified Newtonian and shock-expansion pressure coefficients" loading="lazy"></a>
+  <figcaption>The three analytical pressure estimates are plotted over the windward arc, with 0° at the nose.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder_simulation_symmetric.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder_simulation_symmetric.png" width="3555" height="2056" alt="Symmetric Mach 5 CFD pressure coefficient curve plotted versus angle from the stagnation point" loading="lazy"></a>
+  <figcaption>The CFD pressure coefficient peaks near the nose and drops toward the shoulders.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav class="study-contents" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#section-2">OpenFOAM case setup</a>
+  <a href="#section-3">Bow shock and wake</a>
+  <a href="#section-1">Analytical pressure models</a>
+  <a href="#surface-pressure">Surface-pressure comparison</a>
+</nav>
+
+<section id="section-2">
+  <h2>OpenFOAM case setup</h2>
+  <p>The coursework report specifies <code>sonicFoam</code> for a transient, compressible, viscous Mach 5 calculation. I used it to examine shock development ahead of the cylinder. The incoming flow was uniform in the streamwise direction.</p>
+  <dl class="study-spec">
+    <dt>Freestream Mach number</dt><dd>5.0</dd>
+    <dt>Inlet velocity</dt><dd>(1,508.3, 0, 0) m/s</dd>
+    <dt>Inlet static pressure</dt><dd>1,197 Pa</dd>
+    <dt>Inlet static temperature</dt><dd>226.5 K</dd>
+    <dt>Specific heat ratio</dt><dd><var>γ</var> = 1.4</dd>
+  </dl>
+  <h3>Domain and mesh</h3>
+  <p>The plotted domain shows the upper half of the cylinder. Its upstream grid curves around the body, then opens into a downstream region that retains the wake. The cells are concentrated near the curved wall and the expected bow-shock region. This gives the calculation more resolution where the velocity and pressure vary rapidly.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Mesh.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Mesh.png" width="887" height="407" alt="Structured upper-half mesh wrapping around the cylinder and extending downstream" loading="lazy"></a>
+  <figcaption>The grid wraps around the nose and is concentrated near the cylinder surface and wake.</figcaption>
+</figure>
+
+  <h3>Boundary conditions</h3>
+  <div class="thesis-table-scroll" role="region" aria-label="Boundary conditions for the archived Mach 5 case" tabindex="0">
+    <table class="thesis-table">
+      <caption>Boundary conditions documented in the coursework report</caption>
+      <thead><tr><th scope="col">Patch</th><th scope="col">Setting</th><th scope="col">How it is used</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Inlet</th><td><code>fixedValue</code></td><td>Sets the freestream velocity, static pressure and temperature.</td></tr>
+        <tr><th scope="row">Outlet</th><td><code>zeroGradient</code></td><td>Lets the interior values extend to the outflow boundary.</td></tr>
+        <tr><th scope="row"><code>topAndBottom</code></th><td><code>zeroGradient</code></td><td>The report applies a zero normal gradient to velocity, pressure and temperature here.</td></tr>
+        <tr><th scope="row"><code>cylinderWall</code></th><td>No-slip velocity</td><td>Sets velocity to zero at the stationary cylinder surface.</td></tr>
+        <tr><th scope="row"><code>frontAndBack</code></th><td><code>empty</code></td><td>Restricts the calculation to the two-dimensional cross-section.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The report gives the velocity condition at the wall and leaves its thermal treatment, mesh count, flux scheme and time-step controls unspecified. Toran Niroula’s Mach 6 case documents <code>rhoCentralFoam</code> and slip walls for its inviscid calculation. The setup above follows the report for the supplied Mach 5 figures. <a href="https://toranniroula.com.np/work/flow-around-cylinder/">Mach 6 cylinder case</a></p>
+</section>
+
+<section id="section-3">
+  <h2>Bow shock and wake</h2>
+  <p>The shock stands off the cylinder because the incoming flow cannot turn abruptly enough to remain attached to the blunt nose. Near the centreline, the shock is nearly normal to the incoming stream. The Mach field shows a subsonic pocket behind that part of the shock, and the pressure and temperature rise in the compressed region ahead of the wall. The shock becomes more oblique away from the nose, and the flow accelerates around the shoulder.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/M.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/M.png" width="1277" height="613" alt="Mach number contour with a curved bow shock and low-Mach pocket near the cylinder nose" loading="lazy"></a>
+  <figcaption>The Mach field shows the detached bow shock and the slow-flow pocket near the cylinder nose.</figcaption>
+</figure>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Pressure.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Pressure.png" width="1314" height="617" alt="Static pressure contour highlighting the compressed region near the cylinder nose" loading="lazy"></a>
+  <figcaption>Static pressure rises across the bow shock. The highest values are concentrated near the windward stagnation region.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/T.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/T.png" width="1277" height="609" alt="Static temperature contour with high temperature behind the bow shock" loading="lazy"></a>
+  <figcaption>The gas heats up across the shock, particularly near the stagnation region.</figcaption>
+</figure>
+</div>
+
+  <p>The velocity plot shows a slow region along and behind the cylinder. The streamline inset shows the flow turning back in the leeward region. Together the two views identify the wake and its recirculation. The temperature contour is a gas-temperature field. A wall heat-flux estimate would also require the wall thermal condition and a resolved temperature gradient at the surface.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/U.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/U.png" width="1312" height="622" alt="Velocity magnitude with slow flow around the cylinder nose and downstream wake" loading="lazy"></a>
+  <figcaption>The velocity field shows a low-speed region behind the shock and a wake extending downstream.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/streamline.pdf"><img src="assets/Hypersonics/Cylinder_Flow/figures/streamline.webp" width="1336" height="439" alt="Streamlines around the upper half of the cylinder with a magnified leeward region" loading="lazy"></a>
+  <figcaption>The inset enlarges the leeward streamlines and shows the recirculation reported behind the cylinder.</figcaption>
+</figure>
+
+</section>
+
+<section id="section-1">
+  <h2>Analytical pressure models</h2>
+  <p>I compared pressure along the forward half of the cylinder using <var>C</var><sub>p</sub> = (<var>p</var> − <var>p</var><sub>∞</sub>)/<var>q</var><sub>∞</sub>. For the inlet conditions and <var>γ</var> = 1.4, <var>q</var><sub>∞</sub> = ½<var>γp</var><sub>∞</sub><var>M</var><sub>∞</sub>² is about 20.95 kPa. The angle <var>θ</var> is zero at the nose and reaches ±90° at the shoulders.</p>
+  <ol class="thesis-steps">
+    <li><strong>Newtonian.</strong> The impact model gives <var>C</var><sub>p</sub> = 2 cos²<var>θ</var>. It predicts a smooth drop from 2 at the nose to zero at the shoulders.</li>
+    <li><strong>Modified Newtonian.</strong> The curve uses the same cos² distribution. Its peak comes from normal-shock compression followed by isentropic deceleration to stagnation. At Mach 5, the resulting peak is about 1.809.</li>
+    <li><strong>Shock–expansion approximation.</strong> The report’s script uses the pressure immediately after a normal shock for the blunt nose, giving <var>C</var><sub>p</sub> = 1.60 in that branch. Farther out it attempts an expansion calculation using the local surface inclination. The branch change produces the step visible in the supplied figure.</li>
+  </ol>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder.png" width="2580" height="1655" alt="Mach 5 analytical plot comparing Newtonian, modified Newtonian and shock-expansion pressure coefficients" loading="lazy"></a>
+  <figcaption>The three analytical pressure estimates are plotted over the windward arc, with 0° at the nose.</figcaption>
+</figure>
+
+  <details>
+    <summary>Two-method plot and script notes</summary>
+    <p>The two-method plot shows the Newtonian and shock–expansion curves. The archived scripts use the oblique shock at the maximum sampled flow deflection as the starting state for the expansion. At Mach 5, that calculation yields a downstream Mach number of about 0.981. The Prandtl–Meyer function requires a supersonic starting state, so the archived script does not reproduce a valid shoulder expansion with those inputs. The step in the supplied figure is a feature of the analytical approximation.</p>
+    <p><a href="assets/Hypersonics/Flow_around_cylinder_full.py">Read the archived Python script</a></p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Flow_around_cylinder_full.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Flow_around_cylinder_full.png" width="3000" height="1800" alt="Mach 5 windward plot showing classical Newtonian and shock-expansion curves" loading="lazy"></a>
+  <figcaption>The two-method plot shows the smooth Newtonian curve beside the discontinuous shock–expansion approximation.</figcaption>
+</figure>
+
+  </details>
+</section>
+
+<section id="surface-pressure">
+  <h2>Surface-pressure comparison</h2>
+  <p>The CFD plot puts the stagnation-region pressure coefficient near 1.78. That is closer to the modified Newtonian estimate of about 1.809 than to the classical Newtonian value of 2. The CFD curve falls smoothly away from the nose and retains positive pressure at the shoulders. Both cosine-squared models go to zero at ±90° by construction.</p>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder_simulation_symmetric.png"><img src="assets/Hypersonics/Cylinder_Flow/figures/Cp_distribution_cylinder_simulation_symmetric.png" width="3555" height="2056" alt="Symmetric Mach 5 CFD pressure coefficient curve plotted versus angle from the stagnation point" loading="lazy"></a>
+  <figcaption>The CFD pressure coefficient peaks near the nose and drops toward the shoulders.</figcaption>
+</figure>
+
+  <p>The two plots cover the windward arc. They show how the methods compare at the nose and where the shapes of the curves diverge toward the shoulders. The report provides a qualitative comparison. A numerical error bound would require the underlying surface samples and a grid-sensitivity study.</p>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+  <a href="assets/Hypersonics/Cylinder_Flow/Report.pdf">Read the cylinder flow report ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="shock-shock-interactions.html">
+      <img class="related-work__image related-work__image--photo" src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/density-gradient-card.webp" alt="" loading="lazy">
+      <small>Hypersonics coursework · Inviscid CFD</small>
+      <h3>Shock–shock interactions at Mach 3</h3>
+    </a>
+    <a class="study-tile" href="scramjet-intake.html">
+      <img class="related-work__image" src="assets/Hypersonics/Scramjet_Intake/figures/shock-on-lip-card.webp" alt="" loading="lazy">
+      <small>Hypersonics coursework · Viscous CFD</small>
+      <h3>Shock-on-lip intake at Mach 7</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer>
+</div>
+</body>
+</html>

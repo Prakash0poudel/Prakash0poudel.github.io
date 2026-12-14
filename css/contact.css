@@ -1,0 +1,56 @@
+/* ===== Contact ===== */
+.contact {
+  padding: 160px 0 0;
+  position: relative;
+  text-align: center;
+}
+
+.contact-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-heading {
+  margin-bottom: 18px;
+}
+
+.contact-sub {
+  margin: 0 auto 40px;
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.contact-socials {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 110px;
+}
+
+.contact-social {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.contact-social:hover {
+  color: var(--accent-soft);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+  .contact { padding: 100px 0 0; }
+  .contact-socials { gap: 20px; flex-wrap: wrap; margin-bottom: 80px; }
+}

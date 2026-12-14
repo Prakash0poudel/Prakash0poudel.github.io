@@ -1,0 +1,41 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      dynamicMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dynamicFvMesh   dynamicMotionSolverFvMesh;
+
+motionSolverLibs ("libfvMotionSolvers.so");
+
+motionSolver          solidBody;
+
+solidBodyCoeffs
+{
+    // Make sure this matches the cellZone name from your snappyHexMeshDict!
+    cellZone        AMI; 
+
+    solidBodyMotionFunction  oscillatingRotatingMotion;
+  oscillatingRotatingMotionCoeffs
+    {
+    origin          (0.5 0 0.15);
+    
+    axis        (0 0 1); 
+    amplitude       (0 0 10);   
+    
+    // Angular frequency in rad/s (6.28318 = 1 full oscillation per second)
+    omega           6.28318;      
+}
+}
+
+// ************************************************************************* //

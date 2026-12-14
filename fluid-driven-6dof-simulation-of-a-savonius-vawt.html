@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fluid-Driven 6DoF Simulation of a Savonius VAWT — Prakash Poudel</title>
+<meta content="A three-dimensional Savonius rotor simulation in OpenFOAM with cyclic AMI, constrained rigid-body rotation, and a generator-load model." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/research.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside><div class="site-content">
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#computational-aerodynamics">← Computational aerodynamics</a>
+<header>
+  <small>FOSSEE · IIT Bombay · March–June 2026</small>
+  <h1>Fluid-Driven 6DoF Simulation of a Savonius VAWT</h1>
+  <p>At FOSSEE I modeled a two-blade Savonius rotor in OpenFOAM. I wanted to see how fast it would turn in a 5 m/s inflow when the air supplied the driving torque and a damper represented generator resistance. The simulation calculated the rotor speed as the flow developed.</p>
+  <p>The study was co-authored with Pranay Pandey, Manabendra M. De and Chandan Bose.</p>
+</header>
+
+<section aria-label="Savonius simulation figures" class="study-gallery" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-1.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-1.png" width="1245" height="790" alt="Plan-view vorticity contour at 100 degrees"></a>
+  <figcaption>100° azimuth. Signed vorticity shows the roll-up and downstream transport of the wake.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Rotor.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Rotor.png" width="784" height="737" alt="Three-dimensional CAD view of the tall, two-bucket Savonius rotor" loading="lazy"></a>
+  <figcaption>The 300 mm rotor has two semicircular blades and no endplates.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain.png" width="913" height="728" alt="Plan view labeling the inlet, outlet, Savonius rotor, and AMI" loading="lazy"></a>
+  <figcaption>Plan view of the domain. The circular AMI surrounds the rotor inside the stationary outer mesh.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine-close.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine-close.png" width="840" height="645" alt="Fine mesh around both blades, the circular AMI, and the wake refinement box" loading="lazy"></a>
+  <figcaption>Close view of the fine grid around the blade surfaces, AMI and downstream refinement box.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/startup_transient.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/startup_transient.png" width="1480" height="1181" alt="Angular velocity and tip-speed ratio versus startup time" loading="lazy"></a>
+  <figcaption>The startup trace approaches 71.35 rad/s and a tip-speed ratio of 0.585 at about 6 s.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/performance_comparison.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/performance_comparison.png" width="2230" height="740" alt="Side-by-side power, torque, and thrust curves with a single fluid-driven point" loading="lazy"></a>
+  <figcaption>The red marker is the fluid-driven run at one damping setting. The squares are prescribed-speed cases.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav class="study-contents" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#section-1">Why let the rotor accelerate?</a>
+  <a href="#geometry">Rotor geometry and domain</a>
+  <a href="#ami">Sliding mesh and AMI</a>
+  <a href="#mesh">Mesh construction and sensitivity</a>
+  <a href="#setup">OpenFOAM setup</a>
+  <a href="#section-2">Startup and rotor loads</a>
+  <a href="#flow-field">Pressure and vorticity</a>
+  <a href="#section-3">Comparison with prescribed motion</a>
+</nav>
+
+<section id="section-1">
+  <h2>Why let the rotor accelerate?</h2>
+  <p>The Savonius rotor turns because the wind loads its two curved blades differently. As the buckets rotate, the blade orientations and their wakes change, so the shaft torque varies with azimuth. A prescribed-speed run is useful when the question is how much torque the rotor produces at a selected tip-speed ratio. Startup under load calls for a different calculation: the torque needs to drive the rotor, and the rotor’s new position needs to change the flow that produces that torque.</p>
+  <p>I coupled the transient flow solver to OpenFOAM’s <code>sixDoFRigidBodyMotion</code> solver. The rig holds five degrees of freedom fixed and leaves one, rotation about the vertical shaft. That lets the airflow and the modeled generator load determine the operating speed for this case.</p>
+</section>
+
+<section id="geometry">
+  <h2>Rotor geometry and domain</h2>
+  <p>The rotor has two semicircular blades, an 82 mm diameter and a 300 mm height. Its aspect ratio <var>H/D</var> is 3.66, and the frontal reference area <var>HD</var> is 0.0246 m². The inlet flow points along +<var>x</var>, the shaft lies along <var>y</var>, and <var>z</var> is lateral.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Rotor.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Rotor.png" width="784" height="737" alt="Three-dimensional CAD view of the tall, two-bucket Savonius rotor" loading="lazy"></a>
+  <figcaption>The 300 mm rotor has two semicircular blades and no endplates.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/rotor-top-3D.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/rotor-top-3D.png" width="913" height="728" alt="Top view showing the two semicircular blades of the Savonius rotor" loading="lazy"></a>
+  <figcaption>Looking down the shaft shows the opposed semicircular blades.</figcaption>
+</figure>
+</div>
+
+  <p>The saved <code>blockMeshDict</code> uses a box 1.25 m long, 1.20 m wide and 0.30 m high after scaling. Relative to the shaft, the inlet sits about 0.42 m upstream and the outlet about 0.83 m downstream. The AMI cylinder spans the full height and has a 100 mm radius in the supplied mesh dictionary. The report describes the cylinder as <var>2D</var> in diameter. The archived radius corresponds to a 200 mm diameter, about <var>2.44D</var>.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain.png" width="913" height="728" alt="Plan view labeling the inlet, outlet, Savonius rotor, and AMI" loading="lazy"></a>
+  <figcaption>Plan view of the domain. The circular AMI surrounds the rotor inside the stationary outer mesh.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain-3D-.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain-3D-.png" width="913" height="728" alt="Oblique view of the domain and cylindrical rotor region" loading="lazy"></a>
+  <figcaption>The inner cylinder passes through the full height of the domain.</figcaption>
+</figure>
+</div>
+
+</section>
+
+<section id="ami">
+  <h2>Sliding mesh and Arbitrary Mesh Interface</h2>
+  <p>The rotor sits inside a cylindrical mesh region. As it turns, the faces around the cylinder change which faces they overlap on the stationary side. The two sides share the same interface surface and can have different face layouts.</p>
+  <p>OpenFOAM couples the patches with <code>cyclicAMI</code>. It calculates overlaps and uses their areas to weight contributions from the neighbouring faces. Those weights let the flow solution and fluxes pass across the interface as the cylinder turns. The case names the two sides <code>AMI1</code> and <code>AMI2</code> and declares each as the other’s neighbour. The mesh and the pressure and velocity fields all use the pair.</p>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain-3D.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Domain-3D.png" width="913" height="728" alt="Mesh view of the rotor zone and surrounding domain" loading="lazy"></a>
+  <figcaption>Mesh view of the inner and outer regions used by the sliding interface.</figcaption>
+</figure>
+
+</section>
+
+<section id="mesh">
+  <h2>Mesh construction and sensitivity</h2>
+  <ol class="thesis-steps">
+    <li><strong>Background mesh.</strong> <code>blockMesh</code> creates the rectangular domain with a uniform 50 × 12 × 48 hexahedral grid before refinement.</li>
+    <li><strong>Blade geometry and local refinement.</strong> <code>surfaceFeatureExtract</code> extracts edges from <code>savonius.obj</code>. <code>snappyHexMesh</code> refines the blades at levels 3–4 and the AMI surface at level 3, then snaps cells to the geometry. It applies level 2 inside the cylinder and in the local box that extends downstream. Layer addition is off in the archived dictionary.</li>
+    <li><strong>Mesh coupling and units.</strong> The saved <code>snappyHexMeshDict</code> declares the rotor cell and face zones. <code>createPatch</code> pairs the interface patches, and <code>transformPoints</code> converts the mesh coordinates from millimetres to metres.</li>
+  </ol>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Coarse-Mesh-close.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Coarse-Mesh-close.png" width="642" height="442" alt="Close-up of the coarse mesh around the rotor and interface" loading="lazy"></a>
+  <figcaption>Coarse grid near the blades and AMI.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-medium-close.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-medium-close.png" width="782" height="544" alt="Close-up of the medium mesh around the rotor and interface" loading="lazy"></a>
+  <figcaption>Medium grid with more cells inside the rotating region.</figcaption>
+</figure>
+</div>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine-close.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine-close.png" width="840" height="645" alt="Fine mesh around both blades, the circular AMI, and the wake refinement box" loading="lazy"></a>
+  <figcaption>Close view of the fine grid around the blade surfaces, AMI and downstream refinement box.</figcaption>
+</figure>
+<div class="thesis-table-scroll" role="region" aria-label="Mesh sensitivity at the reported operating point" tabindex="0">
+<table class="thesis-table"><caption>Mesh sensitivity at the reported operating point</caption>
+<thead><tr><th scope="col">Mesh</th><th scope="col">Total cells</th><th scope="col">Rotor-zone cells</th><th scope="col"><var>C</var><sub>P</sub></th></tr></thead>
+<tbody>
+<tr><th scope="row">Coarse</th><td>125,880</td><td>66,427</td><td>0.1799</td></tr>
+<tr><th scope="row">Medium</th><td>378,824</td><td>249,912</td><td>0.1813</td></tr>
+<tr><th scope="row">Fine</th><td>528,884</td><td>305,472</td><td>0.1816</td></tr>
+</tbody></table>
+</div>
+
+  <p>The power coefficient changed by 0.0003 between the medium and fine grids. I used the fine grid for the reported operating point. The convergence plot marks a Richardson extrapolation of 0.1828, while the report text gives 0.1836. The three computed coefficients agree across the plot and table.</p>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Savonius_Cp_Convergence.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Savonius_Cp_Convergence.png" width="2950" height="1757" alt="Power coefficient increases from 0.1799 to 0.1816 over three mesh resolutions" loading="lazy"></a>
+  <figcaption>The three computed points show how the predicted power coefficient changes with total cell count.</figcaption>
+</figure>
+
+  <details>
+    <summary>Top and oblique mesh views</summary>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Coarse-Mesh.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Coarse-Mesh.png" width="913" height="728" alt="Top view of the coarse mesh" loading="lazy"></a>
+  <figcaption>Coarse mesh, plan view.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Coarse-Mesh-3D.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Coarse-Mesh-3D.png" width="913" height="728" alt="Oblique view of the coarse mesh" loading="lazy"></a>
+  <figcaption>Coarse mesh, oblique view.</figcaption>
+</figure>
+</div>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-medium.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-medium.png" width="909" height="728" alt="Top view of the medium mesh" loading="lazy"></a>
+  <figcaption>Medium mesh, plan view.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-medium-3D.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-medium-3D.png" width="913" height="728" alt="Oblique view of the medium mesh" loading="lazy"></a>
+  <figcaption>Medium mesh, oblique view.</figcaption>
+</figure>
+</div>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine.png" width="913" height="728" alt="Top view of the fine mesh" loading="lazy"></a>
+  <figcaption>Fine mesh, plan view.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine-3D.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Mesh-Fine-3D.png" width="913" height="728" alt="Oblique view of the fine mesh" loading="lazy"></a>
+  <figcaption>Fine mesh, oblique view.</figcaption>
+</figure>
+</div>
+
+  </details>
+</section>
+
+<section id="setup">
+  <h2>OpenFOAM setup</h2>
+  <h3>Flow model and boundary conditions</h3>
+  <p>The archived case runs <code>pimpleFoam</code> with transient, incompressible, laminar flow. The air model uses a kinematic viscosity of 1.5 × 10<sup>−5</sup> m²/s and a reference density of 1.225 kg/m³ for the motion and force calculations. At 5 m/s and an 82 mm diameter, the Reynolds number based on diameter is about 27,300. The case contains <code>k</code>, <code>omega</code>, and <code>nut</code> files and a <code>kOmegaSST</code> block in <code>turbulenceProperties</code>. The selected <code>simulationType</code> is <code>laminar</code>.</p>
+  <p>The initial velocity field is uniform at (5, 0, 0) m/s and the kinematic pressure starts at zero. The rotor’s <code>movingWallVelocity</code> condition follows the blade surface as it moves, and <code>fixedFluxPressure</code> sets the corresponding pressure gradient at that wall.</p>
+<div class="thesis-table-scroll" role="region" aria-label="Boundary conditions in the saved fields" tabindex="0">
+<table class="thesis-table"><caption>Boundary conditions in the saved fields</caption>
+<thead><tr><th scope="col">Patch</th><th scope="col">Velocity <var>U</var></th><th scope="col">Kinematic pressure <var>p</var></th><th scope="col">Point displacement</th></tr></thead>
+<tbody>
+<tr><th scope="row">Inlet</th><td><code>fixedValue</code> (5, 0, 0) m/s</td><td><code>zeroGradient</code></td><td>Fixed at zero</td></tr>
+<tr><th scope="row">Outlet</th><td><code>zeroGradient</code></td><td><code>fixedValue</code> 0</td><td>Fixed at zero</td></tr>
+<tr><th scope="row">Outer side and end patches</th><td><code>zeroGradient</code></td><td><code>zeroGradient</code></td><td><code>zeroGradient</code></td></tr>
+<tr><th scope="row">Rotor</th><td><code>movingWallVelocity</code></td><td><code>fixedFluxPressure</code></td><td><code>calculated</code></td></tr>
+<tr><th scope="row">AMI1 and AMI2</th><td><code>cyclicAMI</code></td><td><code>cyclicAMI</code></td><td><code>cyclicAMI</code></td></tr>
+</tbody></table>
+</div>
+
+  <h3>Rigid-body motion and generator load</h3>
+  <p>The mesh uses <code>dynamicMotionSolverFvMesh</code> and <code>sixDoFRigidBodyMotion</code>. Pressure and viscous stresses on the <code>savonius</code> patch provide the aerodynamic moment. The point constraint fixes the shaft at the centre of mass, (21.25, 150, 41) mm, and the axis constraint permits rotation only about (0, 1, 0). The rotor mass is 0.1405 kg. The principal moments of inertia are (1.138 × 10<sup>−3</sup>, 1.117 × 10<sup>−4</sup>, 1.080 × 10<sup>−3</sup>) kg·m², with the second value used for shaft rotation.</p>
+  <p>The motion dictionary sets <code>innerDistance</code> to 0.15 m and <code>outerDistance</code> to 0.35 m for the mesh-motion weighting. It also sets gravity to zero for the rigid-body calculation. The separate <code>constant/g</code> file stores −9.81 m/s² along <var>y</var>.</p>
+  <p>The <code>sphericalAngularDamper</code> applies an opposing torque proportional to shaft speed. Its coefficient is 6.28 × 10<sup>−5</sup> N·m·s/rad. In terms of speed magnitude in the operating direction, the rotor accelerates according to <var>I</var><sub>y</sub> d<var>ω</var>/d<var>t</var> = <var>T</var><sub>aero</sub> − <var>c</var><sub>d</sub><var>ω</var>. As speed increases, so does the load torque. Once the cycle-average moments balance, the mean rotor speed settles while the instantaneous torque still varies.</p>
+  <p>The solver uses Newmark integration with γ = 0.5 and β = 0.25, acceleration relaxation of 0.7, and acceleration damping of 0.9. The initial angular velocity in <code>dynamicMeshDict</code> is (0, −0.5, 0) rad/s. The report describes a start from rest, and the startup plot begins near zero. The archived settings specify a small initial spin.</p>
+  <h3>Time stepping and numerical schemes</h3>
+<div class="thesis-table-scroll" role="region" aria-label="Solution settings in the archived dictionaries" tabindex="0">
+<table class="thesis-table"><caption>Solution settings in the archived dictionaries</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time control</th><td>Start at latest available time, initial step 0.002 s, adaptive stepping, maximum Courant number 1, maximum step 0.05 s, end time 8 s</td></tr>
+<tr><th scope="row">Field output</th><td>Approximately every 0.05 s of simulated time</td></tr>
+<tr><th scope="row">PIMPLE</th><td>Momentum predictor on, one outer corrector, three pressure correctors, one non-orthogonal corrector, and flux correction enabled</td></tr>
+<tr><th scope="row">Time and space</th><td>First-order Euler in time, Gauss linear gradients, linear-upwind momentum convection, and corrected linear Laplacians</td></tr>
+<tr><th scope="row">Linear solvers</th><td>GAMG for pressure, smooth solver with symmetric Gauss–Seidel for velocity</td></tr>
+</tbody></table>
+</div>
+
+  <p>The force function objects write pressure and viscous loads from the rotor patch at each time step. The axis moment is used for the torque comparison. The coefficient function uses the diameter as its reference length, while the report defines its shaft torque coefficient using the radius. Reproducing the reported coefficients requires using the matching reference length.</p>
+  <details>
+    <summary>Archived case files and run settings</summary>
+    <p>The package includes a populated <code>0</code> directory and a <code>cellToRegion</code> label list whose length differs from the grids reported above. The batch script refers to <code>0.orig</code> and launches eight MPI ranks, while <code>decomposeParDict</code> specifies 16 subdomains with Scotch. Those entries need to be reconciled before using the wrapper for a fresh run.</p>
+    <ul class="thesis-steps">
+      <li><a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/0/U"><code>0/U</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/0/p"><code>0/p</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/0/pointDisplacement"><code>0/pointDisplacement</code></a></li>
+      <li><a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/constant/dynamicMeshDict"><code>dynamicMeshDict</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/constant/transportProperties"><code>transportProperties</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/constant/turbulenceProperties"><code>turbulenceProperties</code></a></li>
+      <li><a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/blockMeshDict"><code>blockMeshDict</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/snappyHexMeshDict"><code>snappyHexMeshDict</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/createPatchDict"><code>createPatchDict</code></a></li>
+      <li><a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/controlDict"><code>controlDict</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/fvSchemes"><code>fvSchemes</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/fvSolution"><code>fvSolution</code></a> · <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/system/decomposeParDict"><code>decomposeParDict</code></a></li>
+    </ul>
+  </details>
+</section>
+
+<section id="section-2">
+  <h2>Startup and rotor loads</h2>
+  <p>The rotor reached roughly 20 rad/s in the first second. Acceleration varied as the blades turned, and the speed approached 71.35 rad/s at about 6 s. Using <var>λ</var> = <var>ωR</var>/<var>U</var><sub>∞</sub> with <var>R</var> = 41 mm gives the reported equilibrium tip-speed ratio of 0.585.</p>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/startup_transient.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/startup_transient.png" width="1480" height="1181" alt="Angular velocity and tip-speed ratio versus startup time" loading="lazy"></a>
+  <figcaption>The startup trace approaches 71.35 rad/s and a tip-speed ratio of 0.585 at about 6 s.</figcaption>
+</figure>
+
+  <p>To compare performance, I normalized the shaft power <var>Tω</var> by the incoming wind power through the frontal area. The torque coefficient scales shaft torque by dynamic pressure times area and radius. The thrust coefficient scales the streamwise force by dynamic pressure times area.</p>
+<div class="thesis-table-scroll" role="region" aria-label="Reported coefficients at the fluid-driven operating point" tabindex="0">
+<table class="thesis-table"><caption>Reported coefficients at the fluid-driven operating point</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tip-speed ratio <var>λ</var></th><td>0.585</td></tr>
+<tr><th scope="row">Power coefficient <var>C</var><sub>P</sub></th><td>0.1816</td></tr>
+<tr><th scope="row">Torque coefficient <var>C</var><sub>Q</sub></th><td>0.3056</td></tr>
+<tr><th scope="row">Thrust coefficient <var>C</var><sub>T</sub></th><td>1.3670</td></tr>
+</tbody></table>
+</div>
+
+  <p>The two-revolution torque trace shows two unequal peaks per turn and brief dips below zero. The shaft therefore experiences a repeating load even after the mean rotational speed has settled.</p>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Static_Torque_Coefficient_2Rev.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Static_Torque_Coefficient_2Rev.png" width="2662" height="1616" alt="Torque coefficient plotted over 720 degrees near the operating speed" loading="lazy"></a>
+  <figcaption>Torque variation over two full turns. The legend identifies an operating speed of 71.35 rad/s.</figcaption>
+</figure>
+
+</section>
+
+<section id="flow-field">
+  <h2>Pressure and vorticity through a revolution</h2>
+  <p>The pressure snapshots show higher pressure where the incident flow meets the blade and lower-pressure regions in the separated wake. The pressure loading shifts from one blade to the other as the buckets turn, changing their contributions to the shaft torque.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-0.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-0.png" width="1245" height="790" alt="Plan-view pressure contour at 0 degrees" loading="lazy"></a>
+  <figcaption>0° azimuth. The pressure difference across the blades changes as the rotor turns.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-1.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-1.png" width="1245" height="790" alt="Plan-view pressure contour at 100 degrees" loading="lazy"></a>
+  <figcaption>100° azimuth. The pressure difference across the blades changes as the rotor turns.</figcaption>
+</figure>
+</div>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-2.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-2.png" width="1245" height="790" alt="Plan-view pressure contour at 225 degrees" loading="lazy"></a>
+  <figcaption>225° azimuth. The pressure difference across the blades changes as the rotor turns.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-3.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Pressure-3.png" width="1245" height="790" alt="Plan-view pressure contour at 330 degrees" loading="lazy"></a>
+  <figcaption>330° azimuth. The pressure difference across the blades changes as the rotor turns.</figcaption>
+</figure>
+</div>
+
+  <p>The vorticity snapshots show opposite-signed regions forming near the blades and moving downstream. At later azimuths, new structures form near the rotor while earlier ones remain in the wake. The returning blade can encounter flow disturbed by the advancing blade, so the loading depends on the wake left by previous positions.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-0.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-0.png" width="1245" height="790" alt="Plan-view vorticity contour at 0 degrees" loading="lazy"></a>
+  <figcaption>0° azimuth. Signed vorticity shows the roll-up and downstream transport of the wake.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-1.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-1.png" width="1245" height="790" alt="Plan-view vorticity contour at 100 degrees" loading="lazy"></a>
+  <figcaption>100° azimuth. Signed vorticity shows the roll-up and downstream transport of the wake.</figcaption>
+</figure>
+</div>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-2.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-2.png" width="1245" height="790" alt="Plan-view vorticity contour at 225 degrees" loading="lazy"></a>
+  <figcaption>225° azimuth. Signed vorticity shows the roll-up and downstream transport of the wake.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-3.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/Vorticity-3.png" width="1245" height="790" alt="Plan-view vorticity contour at 330 degrees" loading="lazy"></a>
+  <figcaption>330° azimuth. Signed vorticity shows the roll-up and downstream transport of the wake.</figcaption>
+</figure>
+</div>
+
+</section>
+
+<section id="section-3">
+  <h2>Comparison with prescribed motion</h2>
+  <p>The reference calculation by Aryal, De and Bose imposed speeds from tip-speed ratio 0.3 to 0.9. Its plotted power coefficient peaks near 0.18 at a tip-speed ratio of 0.7. The fluid-driven run produced a single point at 0.585 for the chosen damping. In the comparison figure, that point lies above the prescribed-speed curve for power and torque at the same ratio. The thrust marker sits near and below the reference curve. The table above uses the report’s coefficient values, including the separately reported <var>C</var><sub>T</sub> of 1.3670.</p>
+<figure class="report-figure">
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/performance_comparison.png"><img src="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/figures/performance_comparison.png" width="2230" height="740" alt="Side-by-side power, torque, and thrust curves with a single fluid-driven point" loading="lazy"></a>
+  <figcaption>The red marker is the fluid-driven run at one damping setting. The squares are prescribed-speed cases.</figcaption>
+</figure>
+
+  <p>The comparison shows how the two simulations behave in this range. It leaves open how much the difference comes from the startup history, mesh, or coefficient processing. This case used a single damping setting, a laminar model, and a rotor without endplates. The grid comparison addresses <var>C</var><sub>P</sub> at one operating point. A physical measurement would be needed to assess the wake, tip effects, and generator response.</p>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/FOSSEE_Intern_Report.pdf">Read the internship report ↗</a>
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/FOSSEE_Report.pdf">Read the case-study report ↗</a>
+  <a href="assets/3D_Numerical_Investigation_of_Savonius_Vertical_Axis_Wind_Turbine_using_Fluid-Driven_6DoF_Motion_Solver/FOSSEE_Abstract.pdf">Read the abstract ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="oscillating-airfoil.html">
+      <img class="related-work__image related-work__image--photo" src="assets/Oscillating_Airfoil/Airfoil_U-card.webp" alt="" loading="lazy">
+      <small>Unsteady aerodynamics · Simulation and visualization</small>
+      <h3>An Oscillating Airfoil</h3>
+    </a>
+    <a class="study-tile" href="searching-for-a-better-airfoil.html">
+      <img class="related-work__image" src="assets/Airfoil_Optimization_Using_Genetic_Algorithm/figures/airfoil-optimization/parent-profiles-card.webp" alt="" loading="lazy">
+      <small>Group project · Aerodynamics</small>
+      <h3>Searching for a better airfoil</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer></div>
+</body></html>

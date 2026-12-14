@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Contact — Prakash Poudel</title>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+<link href="css/contact-page.css" rel="stylesheet"/>
+<link href="css/site-sidebar.css" rel="stylesheet"/></head>
+<body class="site-layout"><aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a aria-current="page" href="contact.html">Contact</a></nav></aside><div class="site-content"><main class="contact-page">
+<h1>Contact</h1>
+<div class="contact-columns">
+<section aria-label="Contact Prakash">
+<p>Email me about the flight experiments, OpenFOAM cases, or research opportunities in flight dynamics, CFD and aerial robotics.</p>
+<address><a href="mailto:prakashpoudelpp456@gmail.com">prakashpoudelpp456@gmail.com</a><a href="https://www.linkedin.com/in/prakash9304">LinkedIn</a> <a href="https://github.com/Prakash0poudel">GitHub</a></address>
+</section>
+<form action="mailto:prakashpoudelpp456@gmail.com" enctype="text/plain" id="contact-form" method="post">
+<label>Name<input autocomplete="name" name="name" required=""/></label>
+<label>Email<input autocomplete="email" name="email" required="" type="email"/></label>
+<label>Message<textarea name="message" required="" rows="6"></textarea></label>
+<button type="submit">Open email draft</button>
+<p class="form-note">Review and send your message in your email app.</p>
+</form>
+</div>
+</main><footer class="footer"><span>© 2026 Prakash Poudel</span><a href="mailto:prakashpoudelpp456@gmail.com">Email</a><span class="profile-links"><a href="https://www.linkedin.com/in/prakash9304">LinkedIn</a> <a href="https://github.com/Prakash0poudel">GitHub</a></span></footer></div>
+
+
+
+<script>
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const subject = 'Portfolio enquiry from ' + fields.get('name');
+  const body = fields.get('message') + '\n\n' + fields.get('name') + '\n' + fields.get('email');
+  location.href = event.currentTarget.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

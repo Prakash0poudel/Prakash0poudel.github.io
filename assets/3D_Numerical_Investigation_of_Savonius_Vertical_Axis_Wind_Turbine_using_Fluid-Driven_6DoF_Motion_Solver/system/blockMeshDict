@@ -1,0 +1,90 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale   1;
+
+vertices
+(
+    (-400   0 -560)  // X_min, Y_min, Z_min
+    ( 850   0 -560)  // X_max, Y_min, Z_min
+    ( 850 300 -560)  // X_max, Y_max, Z_min
+    (-400 300 -560)  // X_min, Y_max, Z_min
+    (-400   0  640)  // X_min, Y_min, Z_max
+    ( 850   0  640)  // X_max, Y_min, Z_max
+    ( 850 300  640)  // X_max, Y_max, Z_max
+    (-400 300  640)  // X_min, Y_max, Z_max
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (50 12 48) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    frontAndBack
+    {
+        type patch;
+        faces
+        (
+
+            (0 3 2 1)
+            (4 5 6 7)
+        );
+    }
+    lowerWall
+    {
+        type patch;
+        faces
+        (
+		(3 7 6 2)
+        );
+    }
+    upperWall
+    {
+        type patch;
+        faces
+        (
+            	(1 5 4 0)
+        );
+    }
+    inlet
+    {
+        type patch;
+        faces
+        (
+
+            (0 4 7 3)
+        );
+    }
+    outlet
+    {
+        type patch;
+        faces
+        (
+
+
+            (2 6 5 1)
+        );
+    }
+);
+
+
+// ************************************************************************* //

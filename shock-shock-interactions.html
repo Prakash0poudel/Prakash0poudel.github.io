@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shock–shock interactions at Mach 3 — Prakash Poudel</title>
+<meta content="Mach 3 flow between opposing 10° and 25° wedges, with the OpenFOAM setup, shock polars, and CFD plots of regular and Mach reflection." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/research.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+</head>
+<body class="site-layout">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside><div class="site-content">
+<main class="study-reader natural-figure-cards">
+<a class="back-link" href="work.html#computational-aerodynamics">← Computational aerodynamics</a>
+<header>
+  <small>Hypersonics coursework · Inviscid CFD</small>
+  <h1>Shock–shock interactions at Mach 3</h1>
+  <p>I compared two channels with opposing wedges at the same inlet Mach number. At 10° per wedge, the two shocks crossed in a regular interaction. At 25° per wedge, a Mach stem formed between them. I used shock polars to see why the stronger incident shocks changed the pattern.</p>
+</header>
+
+<section class="study-gallery" aria-label="Mach 3 shock-interaction figures" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/Rho.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/Rho.png" width="874" height="540" alt="Density-gradient magnitude showing a short vertical Mach stem joining the incident shocks"></a>
+  <figcaption>Density-gradient magnitude, 25° wedges. A short vertical stem connects the two triple points.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/Rho.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/Rho.png" width="1162" height="395" alt="Density-gradient magnitude showing two shocks crossing at the centreline" loading="lazy"></a>
+  <figcaption>Density-gradient magnitude, 10° wedges. The incident and outgoing shocks form an X at the centreline.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/M.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/M.png" width="1065" height="637" alt="Mach number field showing a low-Mach central region behind the stem" loading="lazy"></a>
+  <figcaption>Mach number, 25° wedges. A low-Mach central strip begins behind the stem.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/M.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/M.png" width="1166" height="393" alt="Mach number field around the crossing shocks of the 10-degree wedges" loading="lazy"></a>
+  <figcaption>Mach number, 10° wedges. The core through the crossing remains supersonic.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/shock_polar_interaction.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/shock_polar_interaction.png" width="3000" height="2100" alt="Colour-coded secondary shock polars meet at zero net flow deflection for the 10-degree wedges" loading="lazy"></a>
+  <figcaption>The secondary polars meet at a common pressure and zero final flow angle in the 10° case.</figcaption>
+</figure>
+<figure class="study-slide">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/shock_polar_interaction.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/shock_polar_interaction.png" width="3000" height="2100" alt="Secondary shock polars stay apart for the 25-degree wedges" loading="lazy"></a>
+  <figcaption>The 25° secondary polars stay apart near zero final flow angle.</figcaption>
+</figure>
+
+  </div>
+</section>
+
+<nav class="study-contents" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#section-2">OpenFOAM case setup</a>
+  <a href="#section-1">Shock polars and the turning limit</a>
+  <a href="#section-3">10° wedges and regular interaction</a>
+  <a href="#mach-reflection">25° wedges and the Mach stem</a>
+</nav>
+
+<section id="section-2">
+  <h2>OpenFOAM case setup</h2>
+  <p>Both configurations use a two-dimensional channel with a compression wedge on the upper wall and another on the lower wall. The ramps turn the flow toward the centreline from opposite directions. The two meshes use symmetric wedge angles of 10° and 25°, respectively.</p>
+  <p>The report uses <code>rhoCentralFoam</code> for compressible inviscid flow with a calorically perfect gas. The freestream is Mach 3 at 226.5 K, corresponding to about 905.0 m/s, with <var>γ</var> = 1.4. The meshes follow the wedge surfaces through the contraction and extend downstream of the interaction so the outgoing waves can be seen.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/Mesh.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/Mesh.png" width="1093" height="343" alt="Structured mesh for two opposing 10-degree wedges" loading="lazy"></a>
+  <figcaption>The 10° case uses a shallow compression ramp on each side of the channel.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/Mesh.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/Mesh.png" width="1013" height="560" alt="Structured mesh for two opposing 25-degree wedges" loading="lazy"></a>
+  <figcaption>The 25° case uses steeper ramps. The grid follows the contraction and continues into the downstream channel.</figcaption>
+</figure>
+</div>
+
+  <div class="thesis-table-scroll" role="region" aria-label="Boundary conditions for the two wedge cases" tabindex="0">
+    <table class="thesis-table">
+      <caption>Boundary conditions reported for both wedge configurations</caption>
+      <thead><tr><th scope="col">Patch</th><th scope="col">Treatment</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Inlet</th><td>Fixed freestream velocity, static pressure and static temperature.</td></tr>
+        <tr><th scope="row">Outlet</th><td><code>zeroGradient</code> outflow in the report’s boundary table.</td></tr>
+        <tr><th scope="row">Upper and lower wedges</th><td>Slip velocity with zero wall-normal component.</td></tr>
+        <tr><th scope="row">Front and back</th><td><code>empty</code> for a two-dimensional solution.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The archived report gives the inlet speed and temperature. It leaves the numerical inlet pressure, mesh counts, time-step controls and discretization settings unspecified. The replacement pressure, temperature and density-gradient plots each have their own scales. I used them to compare the wave patterns and the relative changes within each run.</p>
+</section>
+
+<section id="section-1">
+  <h2>Shock polars and the turning limit</h2>
+  <p>A shock polar plots the static pressure ratio against flow deflection for the possible oblique shocks at a given upstream Mach number. The black primary polar starts from the Mach 3 freestream. For each wedge, I used the weak oblique-shock solution to find the pressure rise and downstream Mach number. The blue and red secondary polars start from those two compressed states.</p>
+  <p>A regular interaction needs a common flow direction and static pressure downstream of the outgoing shocks. In these symmetric cases that direction is the channel centreline. Each stream must turn back by its original wedge angle. The table compares that required turn with the maximum attached turn available at the Mach number after the first shock.</p>
+  <div class="thesis-table-scroll" role="region" aria-label="Calculated weak-shock states and secondary turning limits" tabindex="0">
+    <table class="thesis-table">
+      <caption>Calculated from the oblique-shock relations at Mach 3 and γ = 1.4</caption>
+      <thead><tr><th scope="col">Wedge angle</th><th scope="col">Incident shock angle</th><th scope="col">Pressure ratio after first shock</th><th scope="col">Mach after first shock</th><th scope="col">Maximum second turn</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">10°</th><td>27.38°</td><td>2.054</td><td>2.505</td><td>29.85°</td></tr>
+        <tr><th scope="row">25°</th><td>44.14°</td><td>4.925</td><td>1.717</td><td>17.40°</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The 10° streams have enough turning available to meet on the centreline. For the 25° wedges, the incident shocks reduce the Mach number enough that the remaining attached-turn limit is about 17.4°. The flow needs 25° to return to the centreline, so the regular two-shock construction has no compatible state.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/shock_polar_interaction.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/shock_polar_interaction.png" width="3000" height="2100" alt="Colour-coded secondary shock polars meet at zero net flow deflection for the 10-degree wedges" loading="lazy"></a>
+  <figcaption>The secondary polars meet at a common pressure and zero final flow angle in the 10° case.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/shock_polar_interaction.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/shock_polar_interaction.png" width="3000" height="2100" alt="Secondary shock polars stay apart for the 25-degree wedges" loading="lazy"></a>
+  <figcaption>The 25° secondary polars stay apart near zero final flow angle.</figcaption>
+</figure>
+</div>
+
+</section>
+
+<section id="section-3">
+  <h2>10° wedges and regular interaction</h2>
+  <p>The incident shocks meet at a single point and the outgoing shocks continue away from it. This is the regular, Edney Type I configuration. The density-gradient plot traces the crossing clearly. The Mach plot shows that the central flow stays supersonic through the interaction.</p>
+  <p>In a general Type I interaction, unequal shock histories can produce a slip line downstream. Here the two sides are mirror images. The report attributes the lack of a distinct central slip line to the matching downstream states on either side.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/Rho.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/Rho.png" width="1162" height="395" alt="Density-gradient magnitude showing two shocks crossing at the centreline" loading="lazy"></a>
+  <figcaption>Density-gradient magnitude, 10° wedges. The incident and outgoing shocks form an X at the centreline.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/M.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/M.png" width="1166" height="393" alt="Mach number field around the crossing shocks of the 10-degree wedges" loading="lazy"></a>
+  <figcaption>Mach number, 10° wedges. The core through the crossing remains supersonic.</figcaption>
+</figure>
+</div>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/P.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/P.png" width="1160" height="384" alt="Static pressure field with a compressed region downstream of the regular crossing" loading="lazy"></a>
+  <figcaption>Static pressure, 10° wedges. Stronger compression appears where the two turns affect the centreline flow.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/10/T.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/10/T.png" width="1066" height="368" alt="Static temperature field for the regular interaction" loading="lazy"></a>
+  <figcaption>Static temperature, 10° wedges. The crossing separates zones with different compression histories.</figcaption>
+</figure>
+</div>
+
+</section>
+
+<section id="mach-reflection">
+  <h2>25° wedges and the Mach stem</h2>
+  <p>The stronger incident shocks terminate at separate triple points. A short, nearly normal Mach stem spans the space between them. The density-gradient image shows each incident shock joining an outgoing branch at a triple point. The two faint interfaces downstream mark the boundaries of the central stream.</p>
+  <p>The Mach field identifies a subsonic region directly behind the stem. The static-pressure and temperature plots show the associated compressed and heated core. The adjacent streams have passed through oblique shocks, so their speeds and densities differ from those in the central stream. This three-shock pattern is the Edney Type II interaction described in the report.</p>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/Rho.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/Rho.png" width="874" height="540" alt="Density-gradient magnitude showing a short vertical Mach stem joining the incident shocks" loading="lazy"></a>
+  <figcaption>Density-gradient magnitude, 25° wedges. A short vertical stem connects the two triple points.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/M.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/M.png" width="1065" height="637" alt="Mach number field showing a low-Mach central region behind the stem" loading="lazy"></a>
+  <figcaption>Mach number, 25° wedges. A low-Mach central strip begins behind the stem.</figcaption>
+</figure>
+</div>
+<div class="thesis-figure-pair">
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/P.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/P.png" width="1063" height="644" alt="Static pressure field showing a high-pressure region immediately behind the stem" loading="lazy"></a>
+  <figcaption>Static pressure, 25° wedges. The strongest compression is visible immediately behind the Mach stem.</figcaption>
+</figure>
+<figure class="report-figure">
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/figures/25/T.png"><img src="assets/Hypersonics/Shock_Shock_Interactions/figures/25/T.png" width="1063" height="628" alt="Static temperature field showing a hot central region behind the stem" loading="lazy"></a>
+  <figcaption>Static temperature, 25° wedges. A hot central region persists downstream of the stem.</figcaption>
+</figure>
+</div>
+
+  <p>The shock polars establish the turning constraint, and the CFD shows how the resulting wave system fits into the channel. The report gives no grid-sensitivity or stem-height study. The comparison concerns the resolved wave pattern for the two wedge cases.</p>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+  <a href="assets/Hypersonics/Shock_Shock_Interactions/Report.pdf">Read the shock–shock interaction report ↗</a>
+  <a href="assets/Hypersonics/Shock-Polar.py">Read the archived shock-polar script ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="cylinder-flow.html">
+      <img class="related-work__image" src="assets/Hypersonics/Cylinder_Flow/figures/mach-contour-card.webp" alt="" loading="lazy">
+      <small>Hypersonics coursework · Viscous CFD</small>
+      <h3>Flow around a cylinder at Mach 5</h3>
+    </a>
+    <a class="study-tile" href="scramjet-intake.html">
+      <img class="related-work__image" src="assets/Hypersonics/Scramjet_Intake/figures/shock-on-lip-card.webp" alt="" loading="lazy">
+      <small>Hypersonics coursework · Viscous CFD</small>
+      <h3>Shock-on-lip intake at Mach 7</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer>
+</div>
+</body>
+</html>

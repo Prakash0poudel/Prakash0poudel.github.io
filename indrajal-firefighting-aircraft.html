@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Indrajal firefighting aircraft — Prakash Poudel</title>
+<meta content="Conceptual design of the Indrajal firefighting aircraft, with an interactive Plane Maker model and XFLR5 and X-Plane results." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/projects.css" rel="stylesheet"/>
+<link href="css/portfolio.css" rel="stylesheet"/>
+
+<link href="css/site-sidebar.css" rel="stylesheet">
+<link href="css/indrajal.css" rel="stylesheet">
+<script defer src="js/study-gallery.js"></script>
+<script defer src="assets/Firefighting_Aircraft/viewer/indrajal-mesh.js"></script>
+<script defer src="js/indrajal-viewer.js"></script>
+</head>
+<body class="site-layout indrajal-page">
+<aside class="site-sidebar"><a class="site-sidebar__brand" href="index.html">Prakash Poudel<small>Aerospace engineering researcher</small></a><nav aria-label="Site" class="site-sidebar__links"><a href="index.html">Home</a><a aria-current="location" href="work.html">Work</a><a href="publications.html">Publications</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></aside><div class="site-content">
+<main class="study-reader indrajal-reader">
+<a class="back-link" href="work.html#flight-and-autonomy">← Flight and autonomy</a>
+<header>
+  <small>Conceptual aircraft design · IOE Pulchowk Campus · 2025</small>
+  <h1>Indrajal firefighting aircraft</h1>
+  <p>We designed Indrajal around a 3,500 kg payload of water or retardant and the need to operate from short runways. I helped with preliminary sizing, built the aircraft in Plane Maker, and worked on the stability analysis in XFLR5 and X-Plane.</p>
+  <p>Team members were Aarya Risal, Madhusudan Pun, Prakash Poudel and Nayana Khusu.</p>
+</header>
+
+<section aria-label="Project figures" class="study-gallery" data-study-gallery>
+  <div class="study-gallery-controls" hidden>
+    <button aria-label="Previous figure" data-previous type="button">‹</button>
+    <span aria-live="polite" class="study-gallery-count"></span>
+    <button aria-label="Next figure" data-next type="button">›</button>
+  </div>
+  <div class="study-gallery-frame">
+<figure class="study-slide"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-image-20.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-image-20.webp" alt="Red-winged Indrajal aircraft model on a simulated runway"></a><figcaption>The Indrajal model on the runway in X-Plane.</figcaption></figure>
+<figure class="study-slide"><a href="assets/Firefighting_Aircraft/Front.png"><img src="assets/Firefighting_Aircraft/Front.png" alt="Dimensioned front view with high wing, twin propellers and tricycle gear" loading="lazy"></a><figcaption>Front elevation with the 20 m wingspan, wing dihedral and propeller clearances.</figcaption></figure>
+<figure class="study-slide"><a href="assets/Firefighting_Aircraft/side%20view.png"><img src="assets/Firefighting_Aircraft/side%20view.png" alt="Dimensioned side elevation showing the fuselage, landing gear and swept fin" loading="lazy"></a><figcaption>Side elevation showing the fuselage, wheelbase and swept fin.</figcaption></figure>
+<figure class="study-slide"><a href="assets/Firefighting_Aircraft/Graphs/web/front-with-pilot.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/front-with-pilot.webp" alt="Front wireframe showing the crew and central payload area" loading="lazy"></a><figcaption>Front wireframe showing the crew and the space allocated to the payload.</figcaption></figure>
+<figure class="study-slide"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-image-23.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-image-23.webp" alt="X-Plane view of the aircraft releasing a red plume from the belly" loading="lazy"></a><figcaption>Rear view of the simulated drop.</figcaption></figure>
+<figure class="study-slide"><a href="assets/Firefighting_Aircraft/IMG-20250818-WA0032.jpg"><img src="assets/Firefighting_Aircraft/IMG-20250818-WA0032.jpg" alt="The Indrajal team presenting the design poster" loading="lazy"></a><figcaption>Presenting the design and flight-dynamics results at Pulchowk Campus.</figcaption></figure>
+  </div>
+</section>
+
+<nav aria-label="On this page" class="study-contents">
+  <strong>On this page</strong>
+  <a href="#airframe">Interactive airframe</a>
+  <a href="#mission">Mission and sizing</a>
+  <a href="#configuration">Configuration and payload</a>
+  <a href="#static-stability">Aerodynamics and static stability</a>
+  <a href="#loading">Center of gravity and trim</a>
+  <a href="#simulator">X-Plane flight dynamics</a>
+  <a href="#performance">Stall, climb and descent</a>
+</nav>
+
+<div class="airframe-case" id="airframe">
+  <h2>Explore the Plane Maker airframe</h2>
+  <div class="airframe-viewer" data-airframe-viewer>
+    <div class="airframe-tour-content">
+      <figure class="airframe-panel">
+        <div class="airframe-stage">
+          <img class="airframe-static" src="assets/Firefighting_Aircraft/Front.png" alt="Front elevation showing the wing span, propeller stations and landing gear">
+          <div class="airframe-controls" aria-label="Viewer controls" hidden>
+            <button type="button" data-mode="tour" aria-pressed="true">Scroll tour</button>
+            <button type="button" data-mode="orbit" aria-pressed="false">Interactive</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out" hidden>−</button>
+            <button type="button" data-zoom="in" aria-label="Zoom in" hidden>+</button>
+            <button type="button" data-reset-view hidden>Reset view</button>
+          </div>
+          <canvas aria-label="Rotatable Indrajal airframe" aria-describedby="airframe-help" hidden></canvas>
+          <div class="airframe-readout">
+            <span class="airframe-view-name">Airframe overview</span>
+            <span class="airframe-help" id="airframe-help" hidden></span>
+          </div>
+        </div>
+        <figcaption class="airframe-caption">I built the original aircraft in Plane Maker. The browser mesh uses the body and propeller coordinates, wing and tail dimensions, and gear positions from <a href="assets/Firefighting_Aircraft/Firefighter.acf" download>the original <code>.acf</code></a>. The colors and small surface details are simplified for the viewer.</figcaption>
+      </figure>
+      <section id="mission" class="airframe-mission">
+        <h2>Firefighting mission and preliminary sizing</h2>
+        <p>The mission starts with a loaded departure, followed by climb and cruise to the fire. The aircraft descends for the drop, climbs away after release, then returns to land. The brief called for a pilot and copilot, a cruise speed of 75 m/s, and a design cruise altitude of 4,800 m.</p>
+        <p>Water or retardant accounts for about 42% of the 8,400 kg design takeoff mass. The sizing estimate allocated 3,600 kg to empty mass, 1,300 kg to fuel capacity, and 3,500 kg to payload. Short-field requirements made the trade between wing size and installed power important at that departure mass.</p>
+        <p>We put the requirements on a matching plot with wing loading <em>W/S</em> on the horizontal axis and power loading <em>W/P</em> on the vertical axis. Wing loading sets how much weight the wing supports per unit area. Power loading expresses the weight each unit of installed power has to move. The plot shows the stall, maximum-speed, takeoff-run, climb and ceiling constraints together. Its selected point sits where the stall limit meets the maximum-speed curve, near 1,590 N/m².</p>
+        <div class="indrajal-plots">
+          <figure class="report-figure"><a href="assets/Firefighting_Aircraft/mission_Profile.png"><img src="assets/Firefighting_Aircraft/mission_Profile.png" alt="Mission schematic from takeoff to the drop and return landing" loading="lazy"></a><figcaption>The planned sortie includes a separate descent and climb for the drop.</figcaption></figure>
+          <figure class="report-figure"><a href="assets/Firefighting_Aircraft/MatchingPlot.png"><img src="assets/Firefighting_Aircraft/MatchingPlot.png" alt="Matching plot of power loading against wing loading for five sizing constraints" loading="lazy"></a><figcaption>The selected point lies at the stall limit on the maximum-speed curve.</figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <span class="airframe-mission-anchor" aria-hidden="true"></span>
+  </div>
+</div>
+
+<section id="configuration">
+  <h2>Wing, propulsion and payload layout</h2>
+  <p>We chose a high-wing layout with a 20 m span and two 650 hp engines. The NACA 2412 main wing has a projected area of 51.24 m², a mean aerodynamic chord of 2.56 m, an aspect ratio of 7.81 and 2° of dihedral. The front drawing shows the spacing between the propellers and fuselage, and the clearance between the propeller tips and the ground.</p>
+  <p>The cabin layout puts the pilots forward and the payload bay behind them. The proposed release system uses compressed air to push water or retardant through outlets under the fuselage. The poster specifies a maximum release of 3,500 L in 20 seconds and a fill rate of approximately 1,135 L/min. Those figures describe the proposed system.</p>
+  <p>The poster specifies NACA 0008 sections for the tail and lists a 6 m horizontal span. The dimensioned front drawing shows 8 m. The supplied Plane Maker file uses NACA 0009 sections and a horizontal span of about 8.4 m. The interactive viewer uses the file’s dimensions and sections.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Front.png"><img src="assets/Firefighting_Aircraft/Front.png" alt="Front elevation marking propeller clearance, dihedral and span" loading="lazy"></a><figcaption>The front elevation shows the wing, engines, propeller clearances and gear layout.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/load.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/load.webp" alt="Cutaway with seated pilot and tank behind the cockpit" loading="lazy"></a><figcaption>Side cutaway showing the crew station and the tank location.</figcaption></figure>
+</div>
+</section>
+
+<section id="static-stability">
+  <h2>Aerodynamics and static stability</h2>
+  <p>In XFLR5 we examined lift, drag and the moment response to changes in angle of attack and sideslip. The lift and lift-to-drag curves describe the aerodynamic trends. The moment plots show the direction of the aircraft’s initial response when disturbed from its reference condition.</p>
+  <p>The pitching-moment curve slopes downward and crosses zero at about 2.72° angle of attack in the plotted case. A further increase in angle of attack produces a nose-down moment. The sideslip plots show a negative rolling-moment slope and a positive yawing-moment slope, consistent with a restoring response under the plot’s sign convention.</p>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/Xflr5/Pitch.png"><img src="assets/Firefighting_Aircraft/Graphs/Xflr5/Pitch.png" alt="Pitching moment versus angle of attack, crossing zero near 2.72 degrees" loading="lazy"></a><figcaption>The zero crossing marks trim for this plotted case. The negative slope indicates longitudinal static stability.</figcaption></figure><div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/Xflr5/Roll.png"><img src="assets/Firefighting_Aircraft/Graphs/Xflr5/Roll.png" alt="Rolling moment coefficient decreases with sideslip angle" loading="lazy"></a><figcaption>Rolling moment versus sideslip. The slope captures the dihedral effect of the configuration.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/Xflr5/yaw.png"><img src="assets/Firefighting_Aircraft/Graphs/Xflr5/yaw.png" alt="Yawing moment coefficient increases with sideslip angle" loading="lazy"></a><figcaption>Yawing moment versus sideslip. The positive slope indicates directional static stability.</figcaption></figure>
+</div>
+  <details><summary>Aerodynamic polar and lift curve</summary>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-static-stability.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-static-stability.webp" alt="Poster plots of pitching moment and lift against angle of attack" loading="lazy"></a><figcaption>The lift curve and pitching-moment curve from the poster.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-lift-to-drag.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p01-lift-to-drag.webp" alt="Lift-to-drag ratio plotted against angle of attack" loading="lazy"></a><figcaption>The angle-of-attack sweep shows where the model has the highest lift-to-drag ratio.</figcaption></figure>
+</div>
+  </details>
+</section>
+
+<section id="loading">
+  <h2>Center-of-gravity travel and elevator trim</h2>
+  <p>Fuel burn and the release of water or retardant change the mass and can move the center of gravity (CG). We plotted four loading states against forward and aft limits. All four sit inside the limits drawn on the poster. The path through the plotted points moves in both directions along the CG axis as mass changes.</p>
+  <p>To estimate the stick-fixed neutral point, we plotted elevator trim against lift coefficient at several CG locations. We then plotted the slope of each trim line against CG position. Where that trend crosses zero, the aircraft reaches neutral longitudinal static stability. The poster’s fit marks the neutral point at 1.677 m. The neutral-point plot uses CG as a fraction of mean aerodynamic chord, while the loading diagram uses a distance from the leading edge.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-cg-travel.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-cg-travel.webp" alt="Four loading points inside the forward and aft CG limits" loading="lazy"></a><figcaption>The loading states are plotted between the forward and aft CG limits.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-image-17.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-image-17.webp" alt="Elevator trim gradient plotted against normalized center of gravity" loading="lazy"></a><figcaption>The neutral-point estimate comes from extrapolating the trim gradients to zero.</figcaption></figure>
+</div>
+</section>
+
+<section id="simulator">
+  <h2>Dynamic response in X-Plane</h2>
+  <p>I built the Plane Maker aircraft for the flight-dynamics work. The supplied model defines two turboprop engines with three-bladed propellers and tricycle landing gear. Its weight settings give approximately 3,300 kg empty, 8,270 kg maximum and 3,500 kg of jettisonable load. The empty and maximum weights differ from the values in the poster’s preliminary sizing table.</p>
+  <p>We used the X-Plane model to compare time histories under empty and full loading. The XFLR5 eigenvalue plots provide a second view of the aircraft’s modes. A root’s real part indicates growth or decay, while its imaginary part indicates oscillation. Roots close to the imaginary axis can correspond to responses that take longer to reveal their trend.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/Xflr5/Longitudinal.png"><img src="assets/Firefighting_Aircraft/Graphs/Xflr5/Longitudinal.png" alt="Complex-plane plot of longitudinal eigenvalues" loading="lazy"></a><figcaption>Longitudinal eigenvalues from XFLR5. The two pairs occupy different locations in the complex plane.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/Xflr5/Lateral.png"><img src="assets/Firefighting_Aircraft/Graphs/Xflr5/Lateral.png" alt="Complex-plane plot of lateral-directional eigenvalues" loading="lazy"></a><figcaption>Lateral-directional eigenvalues from XFLR5. The conjugate pair represents an oscillatory response.</figcaption></figure>
+</div>
+  <h3>Phugoid and short-period response</h3>
+  <p>Both longitudinal plots record pitch angle after a disturbance. The phugoid traces show several slow swings of decreasing amplitude. The short-period test starts with a sharper pitch excursion, followed by slower motion in both loading cases. The two responses are easiest to compare from their time histories.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/phugoid-empty.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/phugoid-empty.webp" alt="Phugoid response for the empty-weight simulation" loading="lazy"></a><figcaption>Empty-weight phugoid. The pitch oscillations diminish before the trace ends.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/phugoid-full.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/phugoid-full.webp" alt="Phugoid response for the full-weight simulation" loading="lazy"></a><figcaption>Full-weight phugoid. The longer time record captures several cycles of the slow pitch motion.</figcaption></figure>
+</div><div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/short-period-empty.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/short-period-empty.webp" alt="Short-period response for the empty-weight simulation" loading="lazy"></a><figcaption>Empty-weight short-period test. The initial pitch excursion decays into a slower oscillation.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/short-period-full.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/short-period-full.webp" alt="Short-period response for the full-weight simulation" loading="lazy"></a><figcaption>Full-weight short-period test. The trace also shows slower motion after the initial transient.</figcaption></figure>
+</div>
+  <h3>Rudder input, spiral response and bank capture</h3>
+  <p>The rudder-doublet tests show a brief oscillation in heading after the input for both load cases. The spiral plots track bank angle after 15°, 30° and 45° disturbances. Their traces evolve differently across the three initial angles. One source filename identifies an empty-weight run, but both plots are titled “Spiral Mode Full Weight,” so the corresponding load case is uncertain.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/rudder-droplet-empty.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/rudder-droplet-empty.webp" alt="Rudder-doublet response for the empty-weight simulation" loading="lazy"></a><figcaption>Empty-weight rudder doublet. The heading oscillation shrinks after the input.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/rudder-droplet-full-weight.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/rudder-droplet-full-weight.webp" alt="Rudder-doublet response for the full-weight simulation" loading="lazy"></a><figcaption>Full-weight rudder doublet. The heading also settles near its initial value.</figcaption></figure>
+</div><div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/spiral-mode-empty-weight.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/spiral-mode-empty-weight.webp" alt="First spiral response plot with three bank angle traces" loading="lazy"></a><figcaption>Spiral response from the file labeled empty weight. The plot title says full weight.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Graphs/web/spiral-mode-full-weight.webp"><img src="assets/Firefighting_Aircraft/Graphs/web/spiral-mode-full-weight.webp" alt="Second spiral response plot with three bank angle traces" loading="lazy"></a><figcaption>Spiral response from the file labeled full weight.</figcaption></figure>
+</div>
+  <p>In a separate bank-capture exercise, the model overshot the 30° target slightly before settling near it. The team recorded a Cooper–Harper rating of 3 for the simulator handling assessment.</p>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-bank-response.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-bank-response.webp" alt="Roll angle rising above 30 degrees before settling near 30 degrees" loading="lazy"></a><figcaption>Simulated bank capture. The aircraft overshoots slightly before settling near the target.</figcaption></figure>
+</section>
+
+<section id="performance">
+  <h2>Stall, climb and descent</h2>
+  <p>We plotted stall points across the simulated altitude range, then compared climb and descent rates across several indicated airspeeds. The fitted climb trace reports a maximum rate of roughly 19 ft/s, or 5.8 m/s, while the sizing table lists 7 m/s. The descent trace reports a minimum sink rate of roughly 7.3 ft/s, or 2.2 m/s. The rate curves show the vertical-speed result for each airspeed, while the separate stall plot records where the simulated aircraft reached stall.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Hodograph_climb.png"><img src="assets/Firefighting_Aircraft/Hodograph_climb.png" alt="Climb rate against indicated airspeed with the peak labeled at 19 feet per second" loading="lazy"></a><figcaption>X-Plane climb-rate fit. The plotted peak is about 19 ft/s.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/hodograph_descend.png"><img src="assets/Firefighting_Aircraft/hodograph_descend.png" alt="Descent rate against indicated airspeed with minimum sink identified" loading="lazy"></a><figcaption>X-Plane descent-rate fit. The shallowest sink rate shown is about 7.3 ft/s.</figcaption></figure>
+</div>
+  <p>The combined maneuver and gust envelope uses speed and load factor to show the design boundaries. The poster lists 426 m for takeoff and 518 m for landing as design estimates. It also lists a 500 km range and two hours of endurance. The release, stability and handling exercises on this page were conducted in simulation.</p>
+<div class="indrajal-plots">
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-stall-speed.webp"><img src="assets/Firefighting_Aircraft/figures/indrajal-the-firefighting-aircraft/p02-stall-speed.webp" alt="Simulator stall speed against altitude with a fitted curve" loading="lazy"></a><figcaption>Stall points from the simulator across the sampled altitude range.</figcaption></figure>
+<figure class="report-figure"><a href="assets/Firefighting_Aircraft/Flight%20and%20Gust%20Envelope.png"><img src="assets/Firefighting_Aircraft/Flight%20and%20Gust%20Envelope.png" alt="Maneuver and gust boundaries in load factor versus speed" loading="lazy"></a><figcaption>The combined envelope shows the modeled maneuver and gust load boundaries.</figcaption></figure>
+</div>
+</section>
+
+<section class="study-reports">
+  <h2>Project report</h2>
+<a href="assets/Firefighting_Aircraft/Indrajal%3AThe_Firefighting_Aircraft.pdf">Read the design and flight dynamics poster ↗</a>
+</section>
+
+<section class="related-work" aria-labelledby="also-view">
+  <h2 id="also-view">Also View</h2>
+  <div class="related-work__grid">
+    <a class="study-tile" href="medical-delivery-tailsitter.html">
+      <img class="related-work__image related-work__image--photo" src="assets/Medical_Delivery_Tailsitter/airbound-trt-reference.webp" alt="" loading="lazy">
+      <small>Ongoing concept · Airbound TRT reference</small>
+      <h3>Medical-delivery tailsitter</h3>
+    </a>
+    <a class="study-tile" href="from-cad-to-flying-form.html">
+      <img class="related-work__image" src="assets/Design_and_Fabrication_of_small_aircraft_model/biplane-assembly-card.webp" alt="" loading="lazy">
+      <small>Group project · Fabrication</small>
+      <h3>From CAD to actual model</h3>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<span>© 2026 Prakash Poudel</span>
+<span>Kathmandu, Nepal</span>
+</footer></div>
+</body></html>
