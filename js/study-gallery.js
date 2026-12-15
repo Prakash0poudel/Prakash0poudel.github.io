@@ -14,8 +14,22 @@ document.querySelectorAll('[data-study-gallery]').forEach((gallery) => {
 
   if (slides.length < 2) return;
   controls.hidden = false;
-  controls.querySelector('[data-previous]').addEventListener('click', () => showSlide(currentIndex - 1));
-  controls.querySelector('[data-next]').addEventListener('click', () => showSlide(currentIndex + 1));
+  for (const [selector, offset] of [['[data-previous]', -1], ['[data-next]', 1]]) {
+    const button = controls.querySelector(selector);
+
+    function prepareFigure() {
+      if (navigator.connection?.saveData) return;
+      const index = (currentIndex + offset + slides.length) % slides.length;
+      const figure = slides[index].querySelector('img[loading="lazy"]');
+      if (!figure?.srcset) return;
+      figure.fetchPriority = 'low';
+      figure.loading = 'eager';
+    }
+
+    button.addEventListener('pointerenter', prepareFigure);
+    button.addEventListener('focus', prepareFigure);
+    button.addEventListener('click', () => showSlide(currentIndex + offset));
+  }
   gallery.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

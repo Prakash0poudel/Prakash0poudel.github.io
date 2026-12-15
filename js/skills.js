@@ -56,10 +56,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   for (const skill of SKILLS) {
     const card = document.createElement('details');
-    const extension = vectorLogos.has(skill.key) ? 'svg' : 'png';
+    const extension = vectorLogos.has(skill.key) ? 'svg' : 'webp';
     const picture = practiceLabels[skill.key]
       ? `<small class="practice-label">${practiceLabels[skill.key]}</small>`
-      : `<img class="logo-${skill.key}" src="assets/skills/${skill.key}.${extension}" alt="">`;
+      : `<img class="logo-${skill.key}" src="assets/skills/${skill.key}.${extension}" width="110" height="54" loading="lazy" decoding="async" alt="">`;
     card.innerHTML = `<summary>${picture}<strong>${skill.name}</strong></summary><p>${skill.desc}</p>`;
     deck.append(card);
   }
